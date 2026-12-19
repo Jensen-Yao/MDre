@@ -91,7 +91,7 @@ MDre 面向 **Windows、Android、HarmonyOS 与 iOS**，参考市面上常见 Ma
 | **Windows 便携版** | `MDre-Windows-2.1.0-Portable.exe` | **7.23 MB** | 免安装单文件可执行程序，随身携带即点即用 |
 | **Android 标准版** | `MDre-Android-2.1.0-standard.apk` | **6.20 MB** | 专注纯净本地阅读、编辑与导出，零隐私弹窗、不采集设备码 |
 | **Android Pro 版** | `MDre-Android-2.1.0-pro.apk` | **6.21 MB** | 包含 18 厂商 AI、本地知识库与离线授权绑定 |
-| **HarmonyOS 正式版** | `MDre-HarmonyOS-2.1.0.app` | **4.76 MB** | 适配 HarmonyOS API 26，支持手机 / 平板 / 2in1 设备与多文件选择 |
+| **HarmonyOS 正式版** | `MDre-HarmonyOS-2.1.0.zip` | **4.76 MB** | 内含 API 26 签名 `.app` 包，支持手机 / 平板 / 2in1 设备与多文件选择 |
 | **iOS (Expo)** | 源码同步至 `2.1.0` | — | 支持通过 EAS Build 构建 TestFlight 版本 |
 
 > **支持格式**：`.md`、`.markdown`、`.mdown`、`.mkd`、`.txt`、`.html`、`.htm`、`.json`、`.xml`（JSON/XML 自动进入可折叠、可排序的结构化树形视图）。

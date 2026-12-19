@@ -81,7 +81,7 @@ Get the latest signed packages from [GitHub Releases v2.1.0](https://github.com/
 | **Windows Portable** | `MDre-Windows-2.1.0-Portable.exe` | **7.23 MB** | Single-file portable binary, ready on double-click |
 | **Android Standard** | `MDre-Android-2.1.0-standard.apk` | **6.20 MB** | Clean local reader/editor, no startup privacy gate or device ID |
 | **Android Pro** | `MDre-Android-2.1.0-pro.apk` | **6.21 MB** | Includes 18-vendor AI, local Knowledge Base & offline license |
-| **HarmonyOS** | `MDre-HarmonyOS-2.1.0.app` | **4.76 MB** | Signed API 26 release for phones, tablets, and 2-in-1 devices |
+| **HarmonyOS** | `MDre-HarmonyOS-2.1.0.zip` | **4.76 MB** | Contains signed API 26 `.app` for phones, tablets, and 2-in-1 devices |
 | **iOS (Expo)** | Synced to `2.1.0` | — | Ready for EAS Build / TestFlight distribution |
 
 > **Supported formats**: `.md`, `.markdown`, `.mdown`, `.mkd`, `.txt`, `.html`, `.htm`, `.json`, `.xml` (JSON and XML open in an interactive collapsible, sortable structured reader).
