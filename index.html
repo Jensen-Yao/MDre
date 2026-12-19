@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#F7F8F7" id="metaThemeColor">
-  <meta name="description" content="MDre 2.1 — 基于 Rust 与 Tauri v2 的轻量、本地优先跨平台 Markdown 写作、阅读与知识库工具。Windows 安装包仅 4.66 MB。">
+  <meta name="description" content="MDre 2.1 — 基于 Rust 与 Tauri v2 的轻量、本地优先跨平台 Markdown 写作、阅读与知识库工具。Windows 安装包仅 4.69 MB。">
   <title>MDre — 打开即读，随处落笔</title>
   <link rel="icon" type="image/png" href="assets/mdre-icon.png">
   <style>
@@ -674,6 +674,34 @@
       line-height: 1.65;
     }
 
+    /* What the latest patch changes */
+    .release-grid {
+      margin-top: 40px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .release-card {
+      padding: 22px 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .release-card h3 {
+      margin: 0 0 6px;
+      font-size: 16px;
+      font-weight: 650;
+    }
+    .release-card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-muted);
+      line-height: 1.65;
+    }
+    .release-figure {
+      margin: 36px 0 0;
+    }
+
     /* 18 AI Vendors Pill Strip */
     .vendor-cloud {
       margin-top: 24px;
@@ -837,6 +865,7 @@
         grid-template-columns: 1fr;
         gap: 32px;
       }
+      .release-grid { grid-template-columns: 1fr; }
       .story.reverse .plate { order: 2; }
       .wb-body { grid-template-columns: 1fr; }
       .wb-sidebar { display: none; }
@@ -870,9 +899,10 @@
       <a class="brand" href="#top">
         <img src="assets/mdre-icon.png" alt="MDre">
         <span>MDre</span>
-        <span class="brand-ver">2.1.0</span>
+        <span class="brand-ver">2.1.1</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
+        <a href="#whats-new" data-zh="2.1.1 更新" data-en="What's new in 2.1.1">2.1.1 更新</a>
         <a href="#tri-mode" data-zh="三态编辑" data-en="Tri-Mode">三态编辑</a>
         <a href="#rust-core" data-zh="Rust 轻量内核" data-en="Rust Core">Rust 轻量内核</a>
         <a href="#knowledge" data-zh="本地知识库与 AI" data-en="Knowledge & AI">本地知识库与 AI</a>
@@ -881,7 +911,7 @@
       <div class="nav-actions">
         <button class="ghost-btn" id="langBtn" type="button">EN</button>
         <button class="ghost-btn" id="themeBtn" type="button" aria-label="切换主题">暗色</button>
-        <a class="btn btn-primary btn-sm" href="#download" data-zh="下载 2.1.0" data-en="Download 2.1.0">下载 2.1.0</a>
+        <a class="btn btn-primary btn-sm" href="#download" data-zh="下载 2.1.1" data-en="Download 2.1.1">下载 2.1.1</a>
       </div>
     </div>
   </header>
@@ -893,21 +923,21 @@
         <div class="hero-head">
           <div>
             <h1 data-zh="打开即读，随处落笔。" data-en="Open ready to read. Edit right where you are.">打开即读，随处落笔。</h1>
-            <p class="hero-lead" data-zh="MDre 2.1 是一款面向 Windows、Android、HarmonyOS 与 iOS 的本地优先 Markdown 写作、阅读与知识库工具。桌面端基于 Rust 与 Tauri v2 全面重写，安装包仅 4.66 MB，双击文档即可安静沉浸在内容中。" data-en="MDre 2.1 is a local-first Markdown reader, tri-mode editor, and knowledge workbench for Windows, Android, HarmonyOS, and iOS. Rewritten in Rust + Tauri v2 at 4.66 MB so your notes open instantaneously.">MDre 2.1 是一款面向 Windows、Android、HarmonyOS 与 iOS 的本地优先 Markdown 写作、阅读与知识库工具。桌面端基于 Rust 与 Tauri v2 全面重写，安装包仅 4.66 MB，双击文档即可安静沉浸在内容中。</p>
+            <p class="hero-lead" data-zh="MDre 2.1 是一款面向 Windows、Android、HarmonyOS 与 iOS 的本地优先 Markdown 写作、阅读与知识库工具。桌面端基于 Rust 与 Tauri v2 全面重写，安装包仅 4.69 MB，双击文档即可安静沉浸在内容中。" data-en="MDre 2.1 is a local-first Markdown reader, tri-mode editor, and knowledge workbench for Windows, Android, HarmonyOS, and iOS. Rewritten in Rust + Tauri v2 at 4.69 MB so your notes open instantaneously.">MDre 2.1 是一款面向 Windows、Android、HarmonyOS 与 iOS 的本地优先 Markdown 写作、阅读与知识库工具。桌面端基于 Rust 与 Tauri v2 全面重写，安装包仅 4.69 MB，双击文档即可安静沉浸在内容中。</p>
             <div class="hero-cta">
-              <a class="btn btn-primary" href="https://github.com/Jensen-Yao/MDre/releases/tag/v2.1.0" data-zh="下载 Windows 2.1.0（4.66 MB）" data-en="Download Windows 2.1.0 (4.66 MB)">下载 Windows 2.1.0（4.66 MB）</a>
+              <a class="btn btn-primary" href="https://github.com/Jensen-Yao/MDre/releases/tag/v2.1.1" data-zh="下载 Windows 2.1.1（4.69 MB）" data-en="Download Windows 2.1.1 (4.69 MB)">下载 Windows 2.1.1（4.69 MB）</a>
               <a class="btn btn-secondary" href="#download" data-zh="查看全部平台" data-en="All platforms">查看全部平台</a>
               <a class="btn btn-secondary" href="https://github.com/Jensen-Yao/MDre" data-zh="GitHub 仓库" data-en="GitHub">GitHub 仓库</a>
             </div>
           </div>
           <div class="spec-strip" aria-label="Key metrics">
             <div class="spec-item">
-              <div class="spec-val">4.66 MB</div>
+              <div class="spec-val">4.69 MB</div>
               <div class="spec-lbl" data-zh="Windows Rust 安装包（降 94.9%）" data-en="Windows Rust installer (-94.9%)">Windows Rust 安装包（降 94.9%）</div>
             </div>
             <div class="spec-item">
-              <div class="spec-val">28.7 MB</div>
-              <div class="spec-lbl" data-zh="实机启动工作集（私有 6.1 MB）" data-en="Launch working set (6.1 MB private)">实机启动工作集（私有 6.1 MB）</div>
+              <div class="spec-val">30.4 MB</div>
+              <div class="spec-lbl" data-zh="启动后工作集（私有 6.3 MB）" data-en="Working set after launch (6.3 MB private)">启动后工作集（私有 6.3 MB）</div>
             </div>
             <div class="spec-item">
               <div class="spec-val">18</div>
@@ -926,7 +956,7 @@
             <div class="wb-bar">
               <div class="wb-file">
                 <div class="wb-dots" aria-hidden="true"><i></i><i></i><i></i></div>
-                <span>MDre-2.1.0-手记.md</span>
+                <span>MDre-2.1.1-手记.md</span>
               </div>
               <div class="wb-modes" role="tablist" aria-label="交互预览模式">
                 <button class="wb-mode-btn" role="tab" aria-selected="true" data-mode="read" data-zh="阅读模式" data-en="Reading">阅读模式</button>
@@ -945,7 +975,7 @@
               <aside class="wb-sidebar" aria-label="文档大纲">
                 <div class="wb-side-title" data-zh="标题导航" data-en="Outline">标题导航</div>
                 <ul class="wb-outline">
-                  <li class="active" data-zh="MDre 2.1.0 体验指南" data-en="MDre 2.1.0 Guide">MDre 2.1.0 体验指南</li>
+                  <li class="active" data-zh="MDre 2.1.1 体验指南" data-en="MDre 2.1.1 Guide">MDre 2.1.1 体验指南</li>
                   <li class="sub" data-zh="三态无缝切换" data-en="Tri-Mode Continuity">三态无缝切换</li>
                   <li class="sub" data-zh="混合检索公式" data-en="Hybrid RRF Formula">混合检索公式</li>
                   <li class="sub" data-zh="Rust 流式检索引擎" data-en="Rust Streaming Search">Rust 流式检索引擎</li>
@@ -959,7 +989,7 @@
                   <div class="wb-edit-hint" data-zh="你正在实时编辑预览中——可以直接点击下方正文尝试修改文字，体验原位落笔。" data-en="Live Edit active — click directly inside the document below to edit in place.">你正在实时编辑预览中——可以直接点击下方正文尝试修改文字，体验原位落笔。</div>
                   <div class="wb-yaml">
                     <span>author<b>Jensen Yao</b></span>
-                    <span>version<b>2.1.0</b></span>
+                    <span>version<b>2.1.1</b></span>
                     <span>tags<span class="wb-tag">Rust</span><span class="wb-tag">Tauri v2</span><span class="wb-tag">Local-First</span></span>
                   </div>
                   <article class="wb-rendered" id="wbRendered"></article>
@@ -973,6 +1003,49 @@
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- What the 2.1.1 patch changes -->
+    <section class="section" id="whats-new">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-zh="2.1.1：把写作的细节补齐。" data-en="2.1.1: the writing details, finished.">2.1.1：把写作的细节补齐。</h2>
+          <p class="section-lead" data-zh="一次专注写作体验的补丁更新，四端同步：排版、定位、打字机模式、搜索替换、字体，以及重建过的模型目录。安装包仍然只有 4.69 MB。" data-en="A patch release about writing comfort, on every platform: typography, position, typewriter mode, search and replace, fonts, and a rebuilt model catalogue. The installer is still 4.69 MB.">一次专注写作体验的补丁更新，四端同步：排版、定位、打字机模式、搜索替换、字体，以及重建过的模型目录。安装包仍然只有 4.69 MB。</p>
+        </div>
+        <div class="release-grid">
+          <div class="release-card">
+            <h3 data-zh="三态排版统一" data-en="One type system, three modes">三态排版统一</h3>
+            <p data-zh="阅读、实时编辑与源码模式共用同一套字体、字号、行高和栏宽，切换模式时文字不再跳动；全新环境首次启动也不再是 8px 的正文。" data-en="Reading, live editing and source mode share one font, size, line height and column width, so the text no longer jumps when you switch modes; a fresh profile no longer starts at an 8px body size.">阅读、实时编辑与源码模式共用同一套字体、字号、行高和栏宽，切换模式时文字不再跳动；全新环境首次启动也不再是 8px 的正文。</p>
+          </div>
+          <div class="release-card">
+            <h3 data-zh="切换模式保持位置" data-en="Switching modes keeps your place">切换模式保持位置</h3>
+            <p data-zh="在长文很靠后的位置切换三种模式，位置不丢：代码块、公式、图表排完之前持续对齐，你一滚动或输入立即放手。分栏预览可以「左右互换」。" data-en="Scroll far down a long document and switch between the three modes: the position holds until code blocks, formulas and diagrams have their real size, and is let go as soon as you scroll or type. Split view can swap sides.">在长文很靠后的位置切换三种模式，位置不丢：代码块、公式、图表排完之前持续对齐，你一滚动或输入立即放手。分栏预览可以「左右互换」。</p>
+          </div>
+          <div class="release-card">
+            <h3 data-zh="打字机模式定住当前行" data-en="Typewriter mode holds the line">打字机模式定住当前行</h3>
+            <p data-zh="正在写的那一行停在窗口约 42% 的高度，输入、移动、翻页时保持不动，并带整行底色；实时编辑与源码模式都可用（F9）。" data-en="The line being written rests at about 42% of the window and stays there while you type, move and page, marked across the whole surface; in live editing and in source mode (F9).">正在写的那一行停在窗口约 42% 的高度，输入、移动、翻页时保持不动，并带整行底色；实时编辑与源码模式都可用（F9）。</p>
+          </div>
+          <div class="release-card">
+            <h3 data-zh="搜索与替换补全" data-en="Search and replace, completed">搜索与替换补全</h3>
+            <p data-zh="三种视图一致：Ctrl+F 直接查找选中的文字，Shift+Enter 与 F3 前后跳转，Enter 换一处、Ctrl+Enter 全部替换，并支持正则与捕获组替换。" data-en="The same in all three views: Ctrl+F looks for the selected text, Shift+Enter and F3 step back and forth, Enter replaces one and Ctrl+Enter all, with regular expressions and capture groups.">三种视图一致：Ctrl+F 直接查找选中的文字，Shift+Enter 与 F3 前后跳转，Enter 换一处、Ctrl+Enter 全部替换，并支持正则与捕获组替换。</p>
+          </div>
+          <div class="release-card">
+            <h3 data-zh="更多字体，如实标记" data-en="More fonts, honestly marked">更多字体，如实标记</h3>
+            <p data-zh="中文 20 款、英文 20 款、代码 16 款，还可以填设备上已有的任意字体名；设备没有的字体会标「未安装」，不会选了没反应。" data-en="20 Chinese, 20 English and 16 code faces, plus any family the device has; a choice the device lacks is marked as not installed instead of silently doing nothing.">中文 20 款、英文 20 款、代码 16 款，还可以填设备上已有的任意字体名；设备没有的字体会标「未安装」，不会选了没反应。</p>
+          </div>
+          <div class="release-card">
+            <h3 data-zh="模型目录重建与推理等级" data-en="Rebuilt model catalogue, reasoning level">模型目录重建与推理等级</h3>
+            <p data-zh="18 家厂商的模型按官方文档重新核对，已下线的型号已经清理；深度思考默认开启，每个模型都可以选择推理等级。" data-en="The models of all 18 vendors were checked against the vendors' documentation and retired ones removed; deep thinking is on by default, with a reasoning level per model.">18 家厂商的模型按官方文档重新核对，已下线的型号已经清理；深度思考默认开启，每个模型都可以选择推理等级。</p>
+          </div>
+        </div>
+        <figure class="plate release-figure" data-lightbox="assets/screenshot-typewriter.png">
+          <img src="assets/screenshot-typewriter.png" alt="MDre 2.1.1 打字机模式：正在写的那一行停在固定高度并带整行底色" loading="lazy">
+          <figcaption class="plate-caption">
+            <span data-zh="打字机模式 · 正在写的那一行停在窗口约 42% 的高度，并带整行底色" data-en="Typewriter mode · the line being written rests at about 42% of the window and is marked across the surface">打字机模式 · 正在写的那一行停在窗口约 42% 的高度，并带整行底色</span>
+            <span data-zh="点击查看大图" data-en="Click to zoom">点击查看大图</span>
+          </figcaption>
+        </figure>
       </div>
     </section>
 
@@ -990,16 +1063,16 @@
               </li>
               <li>
                 <strong data-zh="源码分栏实时预览（Ctrl+Shift+V）" data-en="Source Split Live Preview (Ctrl+Shift+V)">源码分栏实时预览（Ctrl+Shift+V）</strong>
-                <span data-zh="桌面宽屏一键开启左源码、右渲染双栏预览，双栏按比例同步滚动，支持智能成对括号包裹与粘贴网址自动转为 Markdown 链接。" data-en="Side-by-side Markdown source and debounced live rendering with proportional scroll sync, smart pair wrapping, and paste-URL-to-link.">桌面宽屏一键开启左源码、右渲染双栏预览，双栏按比例同步滚动，支持智能成对括号包裹与粘贴网址自动转为 Markdown 链接。</span>
+                <span data-zh="桌面宽屏一键开启源码与渲染双栏预览，双栏按比例同步滚动，并可「左右互换」；支持智能成对括号包裹与粘贴网址自动转为 Markdown 链接。" data-en="Side-by-side Markdown source and debounced live rendering with proportional scroll sync and a swap-sides button, smart pair wrapping, and paste-URL-to-link.">桌面宽屏一键开启源码与渲染双栏预览，双栏按比例同步滚动，并可「左右互换」；支持智能成对括号包裹与粘贴网址自动转为 Markdown 链接。</span>
               </li>
               <li>
                 <strong data-zh="三态统一搜索 + 专业写作细节" data-en="Unified tri-mode search & writing polish">三态统一搜索 + 专业写作细节</strong>
-                <span data-zh="区分大小写、全词匹配、正则表达式、代码块高亮在三态下保持一致；内置命令面板（Ctrl+Shift+P）、Mermaid 点击灯箱放大、一键复制公众号/Word 富文本。" data-en="Consistent regex, whole-word, and code-block matching across modes, plus Command Palette (Ctrl+Shift+P), Mermaid zoom lightbox, and one-click rich text copy.">区分大小写、全词匹配、正则表达式、代码块高亮在三态下保持一致；内置命令面板（Ctrl+Shift+P）、Mermaid 点击灯箱放大、一键复制公众号/Word 富文本。</span>
+                <span data-zh="区分大小写、全词匹配、正则表达式、代码块高亮在三态下保持一致，替换同样支持正则与捕获组；内置命令面板（Ctrl+Shift+P）、Mermaid 点击灯箱放大、一键复制公众号/Word 富文本。" data-en="Consistent regex, whole-word, and code-block matching across modes, replace included, plus Command Palette (Ctrl+Shift+P), Mermaid zoom lightbox, and one-click rich text copy.">区分大小写、全词匹配、正则表达式、代码块高亮在三态下保持一致，替换同样支持正则与捕获组；内置命令面板（Ctrl+Shift+P）、Mermaid 点击灯箱放大、一键复制公众号/Word 富文本。</span>
               </li>
             </ul>
           </div>
           <figure class="plate" data-lightbox="assets/screenshot-split.png">
-            <img src="assets/screenshot-split.png" alt="MDre 2.1.0 源码分栏实时预览界面" loading="lazy">
+            <img src="assets/screenshot-split.png" alt="MDre 2.1.1 源码分栏实时预览界面" loading="lazy">
             <figcaption class="plate-caption">
               <span data-zh="源码分栏实时预览 · YAML / Callout / KaTeX / Mermaid 同步渲染" data-en="Source Split Live Preview · YAML, Callout, KaTeX & Mermaid">源码分栏实时预览 · YAML / Callout / KaTeX / Mermaid 同步渲染</span>
               <span data-zh="点击查看大图" data-en="Click to zoom">点击查看大图</span>
@@ -1013,7 +1086,7 @@
     <section class="section" id="rust-core">
       <div class="container">
         <div class="section-head">
-          <h2 data-zh="用 Rust 重写，把 92 MB 压到 4.66 MB。" data-en="Rewritten in Rust: from 92 MB down to 4.66 MB.">用 Rust 重写，把 92 MB 压到 4.66 MB。</h2>
+          <h2 data-zh="用 Rust 重写，把 92 MB 压到 4.69 MB。" data-en="Rewritten in Rust: from 92 MB down to 4.69 MB.">用 Rust 重写，把 92 MB 压到 4.69 MB。</h2>
           <p class="section-lead" data-zh="我们用 Rust 与 Tauri v2 重构了 Windows 桌面外壳，并同步精简首屏核心脚本与运行时堆内存，让四端安装包与常驻内存全部轻装上阵。" data-en="By moving the desktop shell to Rust + Tauri v2 and trimming eager bundles and runtime heap across all platforms, MDre launches almost instantaneously with minimal memory overhead.">我们用 Rust 与 Tauri v2 重构了 Windows 桌面外壳，并同步精简首屏核心脚本与运行时堆内存，让四端安装包与常驻内存全部轻装上阵。</p>
         </div>
 
@@ -1028,29 +1101,29 @@
             </div>
             <div class="bar-row">
               <div class="bar-meta">
-                <strong data-zh="Windows 2.1.0 安装包（Rust + Tauri v2）" data-en="Windows 2.1.0 Installer (Rust + Tauri v2)">Windows 2.1.0 安装包（Rust + Tauri v2）</strong>
-                <code class="highlight">4.66 MB (-94.9%)</code>
+                <strong data-zh="Windows 2.1.1 安装包（Rust + Tauri v2）" data-en="Windows 2.1.1 Installer (Rust + Tauri v2)">Windows 2.1.1 安装包（Rust + Tauri v2）</strong>
+                <code class="highlight">4.69 MB (-94.9%)</code>
               </div>
               <div class="bar-track"><div class="bar-fill rust" style="width:5.1%;"></div></div>
             </div>
             <div class="bar-row">
               <div class="bar-meta">
-                <strong data-zh="Windows 2.1.0 单文件便携版（免安装）" data-en="Windows 2.1.0 Single-File Portable">Windows 2.1.0 单文件便携版（免安装）</strong>
-                <code class="highlight">7.23 MB</code>
+                <strong data-zh="Windows 2.1.1 单文件便携版（免安装）" data-en="Windows 2.1.1 Single-File Portable">Windows 2.1.1 单文件便携版（免安装）</strong>
+                <code class="highlight">7.27 MB</code>
               </div>
               <div class="bar-track"><div class="bar-fill rust" style="width:7.9%;"></div></div>
             </div>
             <div class="bar-row">
               <div class="bar-meta">
                 <strong data-zh="HarmonyOS API 26 签名正式包" data-en="HarmonyOS API 26 Signed Package">HarmonyOS API 26 签名正式包</strong>
-                <code class="highlight">4.76 MB (-20.3%)</code>
+                <code class="highlight">4.79 MB (-19.8%)</code>
               </div>
               <div class="bar-track"><div class="bar-fill rust" style="width:5.2%;"></div></div>
             </div>
             <div class="bar-row">
               <div class="bar-meta">
                 <strong data-zh="Android Standard / Pro 签名 APK" data-en="Android Standard / Pro Signed APK">Android Standard / Pro 签名 APK</strong>
-                <code class="highlight">6.20 MB</code>
+                <code class="highlight">6.23 MB</code>
               </div>
               <div class="bar-track"><div class="bar-fill rust" style="width:6.8%;"></div></div>
             </div>
@@ -1075,7 +1148,7 @@
       <div class="container">
         <div class="story reverse">
           <figure class="plate" data-lightbox="assets/screenshot-kb-rag.png">
-            <img src="assets/screenshot-kb-rag.png" alt="MDre 2.1.0 本地知识库与带引用 RAG 问答" loading="lazy">
+            <img src="assets/screenshot-kb-rag.png" alt="MDre 2.1.1 本地知识库与带引用 RAG 问答" loading="lazy">
             <figcaption class="plate-caption">
               <span data-zh="本地知识库 · 离线 BM25 + 混合向量 RRF + 带引用芯片 RAG 问答" data-en="Local Knowledge Base · Offline BM25 + Hybrid Vector RRF + Grounded Citations">本地知识库 · 离线 BM25 + 混合向量 RRF + 带引用芯片 RAG 问答</span>
               <span data-zh="点击查看大图" data-en="Click to zoom">点击查看大图</span>
@@ -1106,10 +1179,10 @@
               <span class="vendor-chip">豆包火山</span>
               <span class="vendor-chip">MiniMax</span>
               <span class="vendor-chip">硅基流动</span>
-              <span class="vendor-chip">百川</span>
+              <span class="vendor-chip">腾讯混元</span>
               <span class="vendor-chip">xAI Grok</span>
               <span class="vendor-chip">Groq</span>
-              <span class="vendor-chip">Mistral</span>
+              <span class="vendor-chip">百度千帆</span>
               <span class="vendor-chip">OpenRouter</span>
               <span class="vendor-chip">LM Studio</span>
               <span class="vendor-chip" data-zh="自定义兼容接口" data-en="Custom OpenAI-Compatible">自定义兼容接口</span>
@@ -1123,7 +1196,7 @@
     <section class="section" id="download">
       <div class="container">
         <div class="section-head">
-          <h2 data-zh="下载 MDre 2.1.0" data-en="Download MDre 2.1.0">下载 MDre 2.1.0</h2>
+          <h2 data-zh="下载 MDre 2.1.1" data-en="Download MDre 2.1.1">下载 MDre 2.1.1</h2>
           <p class="section-lead" data-zh="覆盖 Windows、Android、HarmonyOS 与 iOS。所有正式发行包均托管于 GitHub Releases，校验清晰、随时获取。" data-en="Available across Windows, Android, HarmonyOS, and iOS. All signed packages are published directly on GitHub Releases.">覆盖 Windows、Android、HarmonyOS 与 iOS。所有正式发行包均托管于 GitHub Releases，校验清晰、随时获取。</p>
         </div>
 
@@ -1134,46 +1207,46 @@
                 <div class="dl-title" data-zh="Windows 安装版（Rust + Tauri v2）" data-en="Windows Installer (Rust + Tauri v2)">Windows 安装版（Rust + Tauri v2）</div>
                 <div class="dl-desc" data-zh="64 位 NSIS 安装器，自动注册 9 种文档关联，完整内置本地知识库与 AI" data-en="x64 NSIS setup with 9 file associations, Local KB & 18 AI providers">64 位 NSIS 安装器，自动注册 9 种文档关联，完整内置本地知识库与 AI</div>
               </div>
-              <div class="dl-size">4.66 MB</div>
-              <a class="btn btn-primary btn-sm" href="https://github.com/Jensen-Yao/MDre/releases/download/v2.1.0/MDre-Windows-2.1.0-Setup.exe" data-zh="下载安装版" data-en="Setup .exe">下载安装版</a>
+              <div class="dl-size">4.69 MB</div>
+              <a class="btn btn-primary btn-sm" href="https://github.com/Jensen-Yao/MDre/releases/download/v2.1.1/MDre-Windows-2.1.1-Setup.exe" data-zh="下载安装版" data-en="Setup .exe">下载安装版</a>
             </div>
             <div class="dl-row">
               <div>
                 <div class="dl-title" data-zh="Windows 单文件便携版" data-en="Windows Portable Single-File">Windows 单文件便携版</div>
                 <div class="dl-desc" data-zh="免安装单文件可执行程序，拷入 U 盘或工作目录双击即开" data-en="Zero-install single executable ready on double-click">免安装单文件可执行程序，拷入 U 盘或工作目录双击即开</div>
               </div>
-              <div class="dl-size">7.23 MB</div>
-              <a class="btn btn-secondary btn-sm" href="https://github.com/Jensen-Yao/MDre/releases/download/v2.1.0/MDre-Windows-2.1.0-Portable.exe" data-zh="下载便携版" data-en="Portable .exe">下载便携版</a>
+              <div class="dl-size">7.27 MB</div>
+              <a class="btn btn-secondary btn-sm" href="https://github.com/Jensen-Yao/MDre/releases/download/v2.1.1/MDre-Windows-2.1.1-Portable.exe" data-zh="下载便携版" data-en="Portable .exe">下载便携版</a>
             </div>
             <div class="dl-row">
               <div>
                 <div class="dl-title" data-zh="Android 标准版（Standard）" data-en="Android Standard Edition">Android 标准版（Standard）</div>
                 <div class="dl-desc" data-zh="纯净本地阅读、原位编辑与多格式导出，零隐私弹窗、不采集设备码" data-en="Clean local reader & editor with zero device ID collection">纯净本地阅读、原位编辑与多格式导出，零隐私弹窗、不采集设备码</div>
               </div>
-              <div class="dl-size">6.20 MB</div>
-              <a class="btn btn-secondary btn-sm" href="https://github.com/Jensen-Yao/MDre/releases/download/v2.1.0/MDre-Android-2.1.0-standard.apk" data-zh="下载 APK" data-en="Standard APK">下载 APK</a>
+              <div class="dl-size">6.23 MB</div>
+              <a class="btn btn-secondary btn-sm" href="https://github.com/Jensen-Yao/MDre/releases/download/v2.1.1/MDre-Android-2.1.1-standard.apk" data-zh="下载 APK" data-en="Standard APK">下载 APK</a>
             </div>
             <div class="dl-row">
               <div>
                 <div class="dl-title" data-zh="Android Pro 版" data-en="Android Pro Edition">Android Pro 版</div>
                 <div class="dl-desc" data-zh="支持 18 厂商大模型 API、本地知识库检索问答与离线授权" data-en="Includes 18-vendor AI API, local Knowledge Base & offline license">支持 18 厂商大模型 API、本地知识库检索问答与离线授权</div>
               </div>
-              <div class="dl-size">6.21 MB</div>
-              <a class="btn btn-secondary btn-sm" href="https://github.com/Jensen-Yao/MDre/releases/download/v2.1.0/MDre-Android-2.1.0-pro.apk" data-zh="下载 Pro APK" data-en="Pro APK">下载 Pro APK</a>
+              <div class="dl-size">6.23 MB</div>
+              <a class="btn btn-secondary btn-sm" href="https://github.com/Jensen-Yao/MDre/releases/download/v2.1.1/MDre-Android-2.1.1-pro.apk" data-zh="下载 Pro APK" data-en="Pro APK">下载 Pro APK</a>
             </div>
             <div class="dl-row">
               <div>
                 <div class="dl-title" data-zh="HarmonyOS 正式版（API 26）" data-en="HarmonyOS Release (API 26)">HarmonyOS 正式版（API 26）</div>
                 <div class="dl-desc" data-zh="适配手机、平板与 2in1 设备，支持多文件导入、本地知识库与 AI" data-en="Signed API 26 release for phones, tablets, and 2-in-1 devices">适配手机、平板与 2in1 设备，支持多文件导入、本地知识库与 AI</div>
               </div>
-              <div class="dl-size">4.76 MB</div>
-              <a class="btn btn-secondary btn-sm" href="https://github.com/Jensen-Yao/MDre/releases/download/v2.1.0/MDre-HarmonyOS-2.1.0.zip" data-zh="下载 HarmonyOS (.zip)" data-en="Harmony (.zip)">下载 HarmonyOS (.zip)</a>
+              <div class="dl-size">4.78 MB</div>
+              <a class="btn btn-secondary btn-sm" href="https://github.com/Jensen-Yao/MDre/releases/download/v2.1.1/MDre-HarmonyOS-2.1.1.zip" data-zh="下载 HarmonyOS (.zip)" data-en="Harmony (.zip)">下载 HarmonyOS (.zip)</a>
             </div>
           </div>
 
           <div>
             <figure class="mobile-frame" data-lightbox="assets/screenshot-mobile.png">
-              <img src="assets/screenshot-mobile.png" alt="MDre 2.1.0 移动端阅读与原地编辑" loading="lazy">
+              <img src="assets/screenshot-mobile.png" alt="MDre 2.1.1 移动端阅读与原地编辑" loading="lazy">
             </figure>
           </div>
         </div>
@@ -1211,7 +1284,7 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <span>MDre 2.1.0 · Jensen Yao</span>
+      <span>MDre 2.1.1 · Jensen Yao</span>
       <div class="footer-links">
         <a href="https://github.com/Jensen-Yao/MDre" data-zh="GitHub 主页" data-en="GitHub">GitHub 主页</a>
         <a href="https://github.com/Jensen-Yao/MDre/releases" data-zh="全部发行版" data-en="Releases">全部发行版</a>
@@ -1251,7 +1324,7 @@ $$ RRF(d) = 1 / (k + r_BM25) + 1.35 / (k + r_Vector) $$
 ### Rust 轻量桌面内核
 
 \`\`\`rust
-// Windows 安装包仅 4.66 MB · 启动工作集 28.7 MB
+// Windows 安装包仅 4.69 MB · 启动工作集 30.4 MB
 pub fn search_workspace(root: &Path, query: &str) -> Vec<Hit>
 \`\`\``;
 
@@ -1269,7 +1342,7 @@ $$ RRF(d) = 1 / (k + r_BM25) + 1.35 / (k + r_Vector) $$
 ### Rust + Tauri v2 Native Shell
 
 \`\`\`rust
-// 4.66 MB Windows installer · 28.7 MB launch working set
+// 4.69 MB Windows installer · 30.4 MB launch working set
 pub fn search_workspace(root: &Path, query: &str) -> Vec<Hit>
 \`\`\``;
 
