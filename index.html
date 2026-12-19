@@ -1,261 +1,1426 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f5f7">
-  <meta name="description" content="MDre，一款轻量、直接、本地优先的 Markdown 与 HTML 阅读器。">
-  <title>MDre — 轻量 Markdown 与 HTML 阅读器</title>
+  <meta name="theme-color" content="#F7F8F7" id="metaThemeColor">
+  <meta name="description" content="MDre 2.1 — 基于 Rust 与 Tauri v2 的轻量、本地优先跨平台 Markdown 写作、阅读与知识库工具。Windows 安装包仅 4.66 MB。">
+  <title>MDre — 打开即读，随处落笔</title>
+  <link rel="icon" type="image/png" href="assets/mdre-icon.png">
   <style>
     :root {
       color-scheme: light;
-      --ink: #1d1d1f;
-      --muted: #6e6e73;
-      --quiet: #86868b;
-      --blue: #0071e3;
-      --blue-dark: #005bb5;
-      --surface: #f5f5f7;
-      --paper: #ffffff;
-      --line: rgba(29, 29, 31, .10);
-      --line-strong: rgba(29, 29, 31, .16);
-      --shadow: 0 28px 70px rgba(0, 0, 0, .12), 0 3px 12px rgba(0, 0, 0, .06);
-      --radius: 22px;
+      --canvas: #F7F8F7;
+      --surface: #FFFFFF;
+      --surface-subtle: #EEF2F0;
+      --ink: #16201D;
+      --ink-muted: #4E5E59;
+      --ink-quiet: #6D7D78;
+      --accent: #1F6F5F;
+      --accent-hover: #17584B;
+      --accent-soft: #E3F1ED;
+      --border: rgba(22, 32, 29, 0.10);
+      --border-strong: rgba(22, 32, 29, 0.17);
+      --shadow-window: 0 28px 64px rgba(17, 30, 26, 0.10), 0 2px 10px rgba(17, 30, 26, 0.05);
+      --shadow-plate: 0 18px 42px rgba(17, 30, 26, 0.08), 0 1px 4px rgba(17, 30, 26, 0.05);
+      --font-serif: "Source Han Serif SC", "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+      --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, "SFMono-Regular", ui-monospace, monospace;
+      --max-w: 1180px;
     }
+
     :root[data-theme="dark"] {
       color-scheme: dark;
-      --ink: #f5f5f7;
-      --muted: #a1a1a6;
-      --quiet: #86868b;
-      --blue: #2997ff;
-      --blue-dark: #64b5ff;
-      --surface: #161617;
-      --paper: #242426;
-      --line: rgba(255, 255, 255, .11);
-      --line-strong: rgba(255, 255, 255, .18);
-      --shadow: 0 28px 70px rgba(0, 0, 0, .34), 0 3px 12px rgba(0, 0, 0, .22);
+      --canvas: #0F1413;
+      --surface: #161D1B;
+      --surface-subtle: #1D2623;
+      --ink: #EBF1EE;
+      --ink-muted: #9DB0AA;
+      --ink-quiet: #7B8E88;
+      --accent: #4EB8A1;
+      --accent-hover: #6AC8B3;
+      --accent-soft: rgba(78, 184, 161, 0.14);
+      --border: rgba(235, 241, 238, 0.10);
+      --border-strong: rgba(235, 241, 238, 0.18);
+      --shadow-window: 0 30px 72px rgba(0, 0, 0, 0.45), 0 2px 10px rgba(0, 0, 0, 0.25);
+      --shadow-plate: 0 20px 48px rgba(0, 0, 0, 0.36), 0 1px 4px rgba(0, 0, 0, 0.22);
     }
-    * { box-sizing: border-box; }
+
+    *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      background: var(--surface);
+      background: var(--canvas);
       color: var(--ink);
-      font: 16px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+      font: 16px/1.65 var(--font-sans);
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
-      transition: background-color .25s ease, color .25s ease;
+      transition: background-color 220ms ease, color 220ms ease;
     }
     a { color: inherit; text-decoration: none; }
-    button { font: inherit; }
-    .shell { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
-    .nav-wrap {
+    button { font: inherit; color: inherit; }
+    img { display: block; max-width: 100%; height: auto; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+    .container {
+      width: min(var(--max-w), calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    /* Sticky quiet navigation */
+    .topbar {
       position: sticky;
       top: 0;
-      z-index: 10;
-      border-bottom: 1px solid var(--line);
-      background: color-mix(in srgb, var(--surface) 76%, transparent);
-      backdrop-filter: saturate(180%) blur(20px);
-      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      z-index: 40;
+      background: color-mix(in srgb, var(--canvas) 84%, transparent);
+      backdrop-filter: saturate(160%) blur(16px);
+      -webkit-backdrop-filter: saturate(160%) blur(16px);
+      border-bottom: 1px solid var(--border);
     }
-    .nav { min-height: 62px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 650; letter-spacing: -.02em; }
-    .brand img { width: 28px; height: 28px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0, 113, 227, .22); }
-    .nav-links { display: flex; align-items: center; gap: 24px; color: var(--muted); font-size: 14px; }
-    .nav-links a { transition: color .18s ease; }
-    .nav-links a:hover, .nav-links a:focus-visible { color: var(--ink); }
-    .nav-actions { display: flex; align-items: center; gap: 8px; }
-    .icon-button, .text-button { border: 0; color: var(--ink); background: transparent; cursor: pointer; border-radius: 10px; transition: background-color .18s ease, transform .18s ease, color .18s ease; }
-    .icon-button { width: 36px; height: 36px; display: grid; place-items: center; font-size: 17px; }
-    .text-button { padding: 8px 10px; color: var(--muted); font-size: 14px; }
-    .icon-button:hover, .text-button:hover { background: color-mix(in srgb, var(--ink) 8%, transparent); color: var(--ink); }
-    .icon-button:active, .text-button:active, .button:active { transform: scale(.97); }
-    :focus-visible { outline: 3px solid color-mix(in srgb, var(--blue) 48%, transparent); outline-offset: 3px; }
-    .hero { padding: 100px 0 80px; text-align: center; }
-    .eyebrow { margin: 0 0 18px; color: var(--blue); font-size: 14px; font-weight: 650; letter-spacing: .02em; }
-    h1 { max-width: 820px; margin: 0 auto; font-size: clamp(42px, 7vw, 78px); line-height: 1.03; letter-spacing: -.055em; font-weight: 700; overflow-wrap: anywhere; }
-    .hero-copy { max-width: 650px; margin: 25px auto 0; color: var(--muted); font-size: clamp(18px, 2vw, 21px); line-height: 1.45; overflow-wrap: anywhere; }
-    .hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
-    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 20px; border-radius: 12px; border: 1px solid transparent; font-size: 15px; font-weight: 600; cursor: pointer; transition: transform .18s ease, background-color .18s ease, border-color .18s ease; }
-    .button.primary { background: var(--blue); color: white; box-shadow: 0 6px 16px rgba(0, 113, 227, .22); }
-    .button.primary:hover { background: var(--blue-dark); }
-    .button.secondary { background: color-mix(in srgb, var(--paper) 82%, transparent); border-color: var(--line-strong); color: var(--ink); }
-    .button.secondary:hover { background: var(--paper); }
-    .preview-wrap { margin-top: 72px; }
-    .platform-tabs { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 14px; background: color-mix(in srgb, var(--paper) 72%, transparent); }
-    .platform-tab { border: 0; border-radius: 10px; padding: 8px 14px; background: transparent; color: var(--muted); cursor: pointer; font-size: 13px; transition: background .2s ease, color .2s ease, transform .2s ease; }
-    .platform-tab[aria-selected="true"] { background: var(--paper); color: var(--ink); box-shadow: 0 2px 8px rgba(0, 0, 0, .08); }
-    .platform-tab:active { transform: scale(.97); }
-    .platform-note { min-height: 24px; margin: 14px 0 0; color: var(--quiet); font-size: 13px; }
-    .reader-window { overflow: hidden; max-width: 980px; margin: 18px auto 0; border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--paper); box-shadow: var(--shadow); text-align: left; transform: translateZ(0); }
-    .window-bar { display: flex; align-items: center; gap: 12px; height: 48px; padding: 0 18px; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--surface) 70%, var(--paper)); }
-    .traffic { display: flex; gap: 6px; }
-    .traffic i { width: 10px; height: 10px; border-radius: 50%; background: var(--line-strong); }
-    .window-title { flex: 1; text-align: center; color: var(--quiet); font-size: 12px; }
-    .window-body { display: grid; grid-template-columns: 210px minmax(0, 1fr); min-height: 380px; }
-    .outline { padding: 22px 18px; border-right: 1px solid var(--line); background: color-mix(in srgb, var(--surface) 58%, var(--paper)); }
-    .outline-label { color: var(--quiet); font-size: 11px; font-weight: 650; letter-spacing: .09em; text-transform: uppercase; }
-    .outline-list { display: grid; gap: 12px; margin-top: 18px; color: var(--muted); font-size: 13px; }
-    .outline-list span:first-child { color: var(--blue); }
-    .outline-list span { display: block; padding-left: 10px; border-left: 2px solid transparent; }
-    .outline-list span:first-child { border-color: var(--blue); }
-    .document { max-width: 670px; width: 100%; padding: 44px 60px 54px; margin: 0 auto; }
-    .document-kicker { color: var(--blue); font-size: 12px; font-weight: 650; }
-    .document h2 { margin: 10px 0 12px; font-size: clamp(25px, 4vw, 38px); line-height: 1.08; letter-spacing: -.04em; }
-    .document p { margin: 0; color: var(--muted); }
-    .document-rule { height: 1px; margin: 24px 0; background: var(--line); }
-    .document-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 25px; }
-    .document-block { min-height: 92px; padding: 15px; border: 1px solid var(--line); border-radius: 12px; background: color-mix(in srgb, var(--surface) 52%, var(--paper)); }
-    .document-block strong { display: block; margin-bottom: 6px; font-size: 13px; }
-    .document-block small { color: var(--muted); font-size: 12px; }
-    .code-line { height: 7px; margin: 8px 0; border-radius: 4px; background: color-mix(in srgb, var(--blue) 32%, var(--line)); }
-    .code-line.short { width: 58%; }
-    .formula { color: var(--blue); font: 18px/1.3 Georgia, serif; }
-    .band { padding: 104px 0; border-top: 1px solid var(--line); }
-    .band-heading { max-width: 690px; }
-    .band-heading .eyebrow { margin-bottom: 12px; }
-    h2 { margin: 0; font-size: clamp(30px, 5vw, 52px); line-height: 1.06; letter-spacing: -.045em; }
-    .lead { margin: 20px 0 0; max-width: 650px; color: var(--muted); font-size: 18px; line-height: 1.5; }
-    .feature-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin-top: 58px; }
-    .feature { padding-top: 18px; border-top: 1px solid var(--line-strong); }
-    .feature-index { color: var(--blue); font-size: 13px; font-weight: 700; }
-    .feature h3 { margin: 20px 0 8px; font-size: 19px; letter-spacing: -.02em; }
-    .feature p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
-    .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, .8fr); align-items: center; gap: 84px; }
-    .security-panel { padding: 28px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); box-shadow: 0 14px 36px rgba(0, 0, 0, .06); }
-    .security-panel p { margin: 0; color: var(--muted); }
-    .security-list { display: grid; gap: 14px; margin: 24px 0 0; padding: 0; list-style: none; color: var(--ink); font-size: 14px; }
-    .security-list li { display: flex; gap: 10px; align-items: flex-start; }
-    .security-list b { color: var(--blue); font-weight: 700; }
-    .download { padding-bottom: 118px; text-align: center; }
-    .download .lead { margin-left: auto; margin-right: auto; }
-    .download-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
-    .footer { padding: 28px 0 40px; border-top: 1px solid var(--line); color: var(--quiet); font-size: 13px; }
-    .footer-inner { display: flex; justify-content: space-between; gap: 18px; }
-    @media (max-width: 820px) {
-      .shell { width: min(680px, calc(100% - 28px)); }
-      .nav { min-height: 56px; }
+    .topbar-inner {
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: -0.02em;
+    }
+    .brand img {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+    }
+    .brand-ver {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 14.5px;
+      color: var(--ink-muted);
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .ghost-btn {
+      height: 36px;
+      padding: 0 11px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+    }
+    .ghost-btn:hover {
+      background: var(--surface-subtle);
+      color: var(--ink);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 22px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 160ms ease, border-color 160ms ease, transform 140ms ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-sm { min-height: 36px; padding: 0 14px; font-size: 13.5px; border-radius: 8px; }
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+    :root[data-theme="dark"] .btn-primary {
+      color: #091714;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary {
+      background: var(--surface);
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      background: var(--surface-subtle);
+    }
+
+    /* Editorial asymmetric hero */
+    .hero {
+      padding: 68px 0 76px;
+    }
+    .hero-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(260px, 0.75fr);
+      gap: 44px;
+      align-items: end;
+    }
+    .hero h1 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(32px, 4.4vw, 56px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      font-weight: 700;
+      max-width: 100%;
+      text-wrap: balance;
+    }
+    .hero-lead {
+      margin: 22px 0 0;
+      max-width: 58ch;
+      font-size: 17.5px;
+      line-height: 1.7;
+      color: var(--ink-muted);
+    }
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+    .spec-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px 24px;
+      padding: 22px 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+    .spec-item {
+      border-left: 2px solid var(--accent);
+      padding-left: 12px;
+    }
+    .spec-val {
+      font-family: var(--font-mono);
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+    .spec-lbl {
+      margin-top: 4px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      line-height: 1.4;
+    }
+
+    /* Interactive MDre Live Workbench Centerpiece */
+    .workbench-wrap {
+      margin-top: 52px;
+    }
+    .workbench {
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      background: var(--surface);
+      box-shadow: var(--shadow-window);
+      overflow: hidden;
+      transition: background-color 200ms ease, color 200ms ease;
+    }
+    .workbench[data-paper="warm"] {
+      --wb-bg: #FBF6EA;
+      --wb-chrome: #F2EBDA;
+      --wb-ink: #2C261D;
+      --wb-muted: #6C5F4C;
+      --wb-border: rgba(44, 38, 29, 0.12);
+      --wb-accent: #8A5A2B;
+      --wb-callout-bg: #F3EAD6;
+    }
+    .workbench[data-paper="qingzhu"] {
+      --wb-bg: #F2F7F4;
+      --wb-chrome: #E6EFEA;
+      --wb-ink: #1B312B;
+      --wb-muted: #4C6961;
+      --wb-border: rgba(27, 49, 43, 0.12);
+      --wb-accent: #1F6F5F;
+      --wb-callout-bg: #E3F0EA;
+    }
+    .workbench[data-paper="night"] {
+      --wb-bg: #151A22;
+      --wb-chrome: #1B222C;
+      --wb-ink: #DCE4F0;
+      --wb-muted: #8FA0B8;
+      --wb-border: rgba(220, 228, 240, 0.12);
+      --wb-accent: #58B8A3;
+      --wb-callout-bg: rgba(88, 184, 163, 0.12);
+    }
+    .workbench[data-paper="white"] {
+      --wb-bg: #FFFFFF;
+      --wb-chrome: #F4F6F5;
+      --wb-ink: #18221F;
+      --wb-muted: #52615C;
+      --wb-border: rgba(24, 34, 31, 0.10);
+      --wb-accent: #1F6F5F;
+      --wb-callout-bg: #EBF5F2;
+    }
+    .wb-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 11px 16px;
+      background: var(--wb-chrome);
+      border-bottom: 1px solid var(--wb-border);
+      color: var(--wb-ink);
+    }
+    .wb-file {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .wb-dots {
+      display: flex;
+      gap: 6px;
+    }
+    .wb-dots i {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--wb-border);
+      border: 1px solid var(--wb-border);
+    }
+    .wb-modes {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 10px;
+      background: color-mix(in srgb, var(--wb-ink) 7%, transparent);
+      gap: 2px;
+    }
+    .wb-mode-btn {
+      border: 0;
+      border-radius: 7px;
+      padding: 5px 13px;
+      font-size: 13px;
+      font-weight: 500;
+      background: transparent;
+      color: var(--wb-muted);
+      cursor: pointer;
+      transition: background-color 160ms ease, color 160ms ease;
+    }
+    .wb-mode-btn[aria-selected="true"] {
+      background: var(--wb-bg);
+      color: var(--wb-ink);
+      font-weight: 600;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+    .wb-papers {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .wb-swatch {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid var(--wb-border);
+      cursor: pointer;
+      padding: 0;
+      transition: transform 140ms ease, border-color 140ms ease;
+    }
+    .wb-swatch[aria-pressed="true"] {
+      border-color: var(--wb-accent);
+      transform: scale(1.12);
+    }
+    .wb-body {
+      display: grid;
+      grid-template-columns: 216px minmax(0, 1fr);
+      min-height: 410px;
+      background: var(--wb-bg);
+      color: var(--wb-ink);
+    }
+    .wb-sidebar {
+      padding: 18px 14px;
+      border-right: 1px solid var(--wb-border);
+      background: var(--wb-chrome);
+      font-size: 13px;
+    }
+    .wb-side-title {
+      font-weight: 600;
+      color: var(--wb-muted);
+      margin-bottom: 12px;
+      font-size: 12px;
+    }
+    .wb-outline {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 6px;
+    }
+    .wb-outline li {
+      padding: 5px 9px;
+      border-radius: 6px;
+      color: var(--wb-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .wb-outline li.active {
+      background: color-mix(in srgb, var(--wb-accent) 13%, transparent);
+      color: var(--wb-accent);
+      font-weight: 600;
+    }
+    .wb-outline li.sub { padding-left: 20px; font-size: 12.5px; }
+    .wb-stage {
+      min-width: 0;
+      display: grid;
+    }
+    .wb-stage.split {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+    .wb-source-pane {
+      display: none;
+      border-right: 1px solid var(--wb-border);
+      padding: 20px 22px;
+    }
+    .wb-stage.split .wb-source-pane {
+      display: flex;
+      flex-direction: column;
+    }
+    .wb-textarea {
+      width: 100%;
+      flex: 1;
+      min-height: 360px;
+      border: 0;
+      outline: 0;
+      resize: none;
+      background: transparent;
+      color: var(--wb-ink);
+      font: 13.5px/1.65 var(--font-mono);
+    }
+    .wb-doc-pane {
+      padding: 28px 40px 32px;
+      max-width: 720px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .wb-stage.split .wb-doc-pane {
+      padding: 22px 26px;
+      max-width: none;
+    }
+    .wb-edit-hint {
+      display: none;
+      margin-bottom: 14px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      background: var(--wb-callout-bg);
+      color: var(--wb-accent);
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+    .wb-stage.editing .wb-edit-hint { display: block; }
+    .wb-yaml {
+      border: 1px solid var(--wb-border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      font-size: 12.5px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      color: var(--wb-muted);
+    }
+    .wb-yaml b { color: var(--wb-ink); font-weight: 600; margin-left: 6px; }
+    .wb-tag {
+      display: inline-block;
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--wb-accent) 14%, transparent);
+      color: var(--wb-accent);
+      font-size: 12px;
+      font-weight: 500;
+      margin-left: 4px;
+    }
+    .wb-rendered {
+      outline: 0;
+    }
+    .wb-rendered h2 {
+      margin: 0 0 12px;
+      font-family: var(--font-serif);
+      font-size: 24px;
+      line-height: 1.28;
+      color: var(--wb-ink);
+    }
+    .wb-rendered h3 {
+      margin: 18px 0 8px;
+      font-size: 16.5px;
+      color: var(--wb-ink);
+    }
+    .wb-rendered p {
+      margin: 0 0 12px;
+      color: var(--wb-ink);
+      font-size: 14.5px;
+      line-height: 1.72;
+    }
+    .wb-callout {
+      border-left: 3px solid var(--wb-accent);
+      background: var(--wb-callout-bg);
+      padding: 10px 14px;
+      border-radius: 0 8px 8px 0;
+      margin: 14px 0;
+      font-size: 13.5px;
+      color: var(--wb-ink);
+    }
+    .wb-callout strong { color: var(--wb-accent); display: block; margin-bottom: 3px; }
+    .wb-formula {
+      margin: 14px 0;
+      padding: 12px 16px;
+      border-radius: 8px;
+      background: color-mix(in srgb, var(--wb-ink) 4%, transparent);
+      text-align: center;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 16px;
+      color: var(--wb-ink);
+    }
+    .wb-code {
+      margin: 12px 0 0;
+      padding: 12px 14px;
+      border-radius: 8px;
+      background: #1B212A;
+      color: #DCE5F2;
+      font: 12.5px/1.6 var(--font-mono);
+      overflow-x: auto;
+    }
+    .wb-status {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 16px;
+      border-top: 1px solid var(--wb-border);
+      background: var(--wb-chrome);
+      color: var(--wb-muted);
+      font-size: 12px;
+    }
+
+    /* Editorial Sections */
+    .section {
+      padding: 96px 0;
+      border-top: 1px solid var(--border);
+    }
+    .section-head {
+      max-width: 680px;
+    }
+    .section h2 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: clamp(28px, 3.8vw, 44px);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      font-weight: 700;
+    }
+    .section-lead {
+      margin: 16px 0 0;
+      font-size: 16.5px;
+      line-height: 1.72;
+      color: var(--ink-muted);
+    }
+
+    /* Asymmetric split narrative + screenshot plate */
+    .story {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr);
+      gap: 56px;
+      align-items: center;
+    }
+    .story.reverse {
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+    }
+    .story-points {
+      list-style: none;
+      margin: 26px 0 0;
+      padding: 0;
+      display: grid;
+      gap: 18px;
+    }
+    .story-points li {
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .story-points strong {
+      display: block;
+      font-size: 15.5px;
+      margin-bottom: 4px;
+      color: var(--ink);
+    }
+    .story-points span {
+      font-size: 14.5px;
+      color: var(--ink-muted);
+      line-height: 1.65;
+    }
+    .plate {
+      border-radius: 14px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      overflow: hidden;
+      box-shadow: var(--shadow-plate);
+      cursor: zoom-in;
+      transition: transform 200ms ease, border-color 200ms ease;
+    }
+    .plate:hover {
+      border-color: var(--accent);
+    }
+    .plate-caption {
+      padding: 10px 14px;
+      font-size: 12.5px;
+      color: var(--ink-quiet);
+      border-top: 1px solid var(--border);
+      background: var(--surface-subtle);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Proportional Rust Footprint Comparison */
+    .bench-grid {
+      margin-top: 44px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+      gap: 44px;
+      align-items: start;
+    }
+    .bench-bars {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      display: grid;
+      gap: 24px;
+    }
+    .bar-row {
+      display: grid;
+      gap: 8px;
+    }
+    .bar-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      font-size: 14px;
+    }
+    .bar-meta strong { font-weight: 600; color: var(--ink); }
+    .bar-meta code {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+    .bar-meta code.highlight {
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .bar-track {
+      height: 14px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--ink-quiet) 38%, transparent);
+    }
+    .bar-fill.rust {
+      background: var(--accent);
+    }
+    .bench-notes {
+      display: grid;
+      gap: 18px;
+    }
+    .bench-note {
+      padding: 20px 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .bench-note h3 {
+      margin: 0 0 6px;
+      font-size: 16px;
+      font-weight: 650;
+    }
+    .bench-note p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-muted);
+      line-height: 1.65;
+    }
+
+    /* 18 AI Vendors Pill Strip */
+    .vendor-cloud {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .vendor-chip {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+    .vendor-chip.primary {
+      border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Download Matrix + Mobile Showcase */
+    .download-layout {
+      margin-top: 44px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(240px, 0.55fr);
+      gap: 44px;
+      align-items: start;
+    }
+    .dl-table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .dl-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(90px, 0.45fr) auto;
+      gap: 16px;
+      align-items: center;
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border);
+    }
+    .dl-row:last-child { border-bottom: 0; }
+    .dl-title {
+      font-weight: 650;
+      font-size: 15.5px;
+      color: var(--ink);
+    }
+    .dl-desc {
+      margin-top: 3px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+    .dl-size {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--accent);
+      text-align: right;
+    }
+    .mobile-frame {
+      border: 7px solid #1B2320;
+      border-radius: 30px;
+      overflow: hidden;
+      background: var(--surface);
+      box-shadow: 0 0 0 1px var(--border-strong), var(--shadow-plate);
+      cursor: zoom-in;
+      max-width: 270px;
+      margin: 0 auto;
+    }
+
+    /* Privacy Band */
+    .privacy-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 52px;
+      align-items: start;
+    }
+    .privacy-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 16px;
+    }
+    .privacy-list li {
+      padding: 16px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 14.5px;
+      color: var(--ink-muted);
+    }
+    .privacy-list strong {
+      color: var(--ink);
+      display: block;
+      margin-bottom: 3px;
+    }
+    .policy-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 24px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .policy-links a:hover { text-decoration: underline; }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0 44px;
+      color: var(--ink-quiet);
+      font-size: 13.5px;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-links {
+      display: flex;
+      gap: 20px;
+    }
+    .footer-links a:hover { color: var(--ink); }
+
+    /* Screenshot Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(10, 15, 13, 0.86);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: min(94vw, 1360px);
+      max-height: 88vh;
+      border-radius: 12px;
+      box-shadow: 0 24px 72px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero-head,
+      .story,
+      .story.reverse,
+      .bench-grid,
+      .download-layout,
+      .privacy-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+      .story.reverse .plate { order: 2; }
+      .wb-body { grid-template-columns: 1fr; }
+      .wb-sidebar { display: none; }
+      .wb-stage.split { grid-template-columns: 1fr; }
+      .wb-source-pane { border-right: 0; border-bottom: 1px solid var(--wb-border); }
       .nav-links { display: none; }
-      .hero { padding: 70px 0 60px; }
-      .preview-wrap { margin-top: 52px; }
-      .window-body { grid-template-columns: 1fr; }
-      .outline { display: none; }
-      .document { padding: 34px 24px 42px; }
-      .feature-grid { grid-template-columns: 1fr 1fr; gap: 30px 20px; }
-      .split { grid-template-columns: 1fr; gap: 35px; }
-      .band { padding: 76px 0; }
     }
-    @media (max-width: 480px) {
-      .nav-actions .button { display: none; }
-      .hero { width: calc(100% - 28px); padding-top: 54px; }
-      .hero-copy { width: 100%; max-width: 100%; font-size: 17px; word-break: break-all; }
-      h1 { width: 100%; max-width: 100%; font-size: 38px; letter-spacing: -.045em; word-break: break-all; }
-      .platform-tabs { max-width: 100%; overflow-x: auto; }
-      .platform-tab { white-space: nowrap; }
-      .document-grid { grid-template-columns: 1fr; }
-      .feature-grid { grid-template-columns: 1fr; }
-      .footer-inner { flex-direction: column; }
+    @media (max-width: 600px) {
+      .container { width: calc(100% - 32px); }
+      .hero { padding: 42px 0 56px; }
+      .section { padding: 64px 0; }
+      .wb-doc-pane { padding: 20px 18px 24px; }
+      .dl-row {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .dl-size { text-align: left; }
+      .nav-actions .btn { display: none; }
     }
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
     }
   </style>
 </head>
 <body>
-  <header class="nav-wrap">
-    <nav class="nav shell" aria-label="主导航">
-      <a class="brand" href="#top" aria-label="MDre 首页"><img src="assets/mdre-icon.png" alt="MDre 图标"><span>MDre</span></a>
-      <div class="nav-links">
-        <a href="#features">功能</a>
-        <a href="#privacy">本地优先</a>
-        <a href="https://github.com/Jensen-Yao/MDre/releases">下载</a>
-      </div>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top">
+        <img src="assets/mdre-icon.png" alt="MDre">
+        <span>MDre</span>
+        <span class="brand-ver">2.1.0</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#tri-mode" data-zh="三态编辑" data-en="Tri-Mode">三态编辑</a>
+        <a href="#rust-core" data-zh="Rust 轻量内核" data-en="Rust Core">Rust 轻量内核</a>
+        <a href="#knowledge" data-zh="本地知识库与 AI" data-en="Knowledge & AI">本地知识库与 AI</a>
+        <a href="#download" data-zh="四端下载" data-en="Downloads">四端下载</a>
+      </nav>
       <div class="nav-actions">
-        <button class="text-button" id="languageButton" type="button">EN</button>
-        <button class="icon-button" id="themeButton" type="button" aria-label="切换外观">◐</button>
-        <a class="button primary" href="https://github.com/Jensen-Yao/MDre/releases">下载</a>
+        <button class="ghost-btn" id="langBtn" type="button">EN</button>
+        <button class="ghost-btn" id="themeBtn" type="button" aria-label="切换主题">暗色</button>
+        <a class="btn btn-primary btn-sm" href="#download" data-zh="下载 2.1.0" data-en="Download 2.1.0">下载 2.1.0</a>
       </div>
-    </nav>
+    </div>
   </header>
+
   <main id="top">
-    <section class="hero shell">
-      <p class="eyebrow" data-zh="轻量 · 直接 · 本地优先" data-en="Lightweight · Direct · Local-first">轻量 · 直接 · 本地优先</p>
-      <h1 data-zh="你的文档，应该打开就能读。" data-en="Your documents should open ready to read.">你的文档，应该打开就能读。</h1>
-      <p class="hero-copy" data-zh="MDre 是一款面向 Windows、Android 与 HarmonyOS 的 Markdown / HTML 阅读器。保留真正需要的阅读、编辑和导出能力，把注意力还给内容。" data-en="MDre is a Markdown and HTML reader for Windows, Android, and HarmonyOS. It keeps the reading, editing, and export tools that matter, so your attention stays with the content.">MDre 是一款面向 Windows、Android 与 HarmonyOS 的 Markdown / HTML 阅读器。保留真正需要的阅读、编辑和导出能力，把注意力还给内容。</p>
-      <div class="hero-actions"><a class="button primary" href="https://github.com/Jensen-Yao/MDre/releases">获取 MDre</a><a class="button secondary" href="#features">了解功能</a></div>
-      <div class="preview-wrap" aria-label="MDre 产品预览">
-        <div class="platform-tabs" role="tablist" aria-label="平台预览">
-          <button class="platform-tab" role="tab" aria-selected="true" data-platform="Windows">Windows</button>
-          <button class="platform-tab" role="tab" aria-selected="false" data-platform="Android">Android</button>
-          <button class="platform-tab" role="tab" aria-selected="false" data-platform="HarmonyOS">HarmonyOS</button>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-head">
+          <div>
+            <h1 data-zh="打开即读，随处落笔。" data-en="Open ready to read. Edit right where you are.">打开即读，随处落笔。</h1>
+            <p class="hero-lead" data-zh="MDre 2.1 是一款面向 Windows、Android、HarmonyOS 与 iOS 的本地优先 Markdown 写作、阅读与知识库工具。桌面端基于 Rust 与 Tauri v2 全面重写，安装包仅 4.66 MB，双击文档即可安静沉浸在内容中。" data-en="MDre 2.1 is a local-first Markdown reader, tri-mode editor, and knowledge workbench for Windows, Android, HarmonyOS, and iOS. Rewritten in Rust + Tauri v2 at 4.66 MB so your notes open instantaneously.">MDre 2.1 是一款面向 Windows、Android、HarmonyOS 与 iOS 的本地优先 Markdown 写作、阅读与知识库工具。桌面端基于 Rust 与 Tauri v2 全面重写，安装包仅 4.66 MB，双击文档即可安静沉浸在内容中。</p>
+            <div class="hero-cta">
+              <a class="btn btn-primary" href="https://github.com/Jensen-Yao/MDre/releases/tag/v2.1.0" data-zh="下载 Windows 2.1.0（4.66 MB）" data-en="Download Windows 2.1.0 (4.66 MB)">下载 Windows 2.1.0（4.66 MB）</a>
+              <a class="btn btn-secondary" href="#download" data-zh="查看全部平台" data-en="All platforms">查看全部平台</a>
+              <a class="btn btn-secondary" href="https://github.com/Jensen-Yao/MDre" data-zh="GitHub 仓库" data-en="GitHub">GitHub 仓库</a>
+            </div>
+          </div>
+          <div class="spec-strip" aria-label="Key metrics">
+            <div class="spec-item">
+              <div class="spec-val">4.66 MB</div>
+              <div class="spec-lbl" data-zh="Windows Rust 安装包（降 94.9%）" data-en="Windows Rust installer (-94.9%)">Windows Rust 安装包（降 94.9%）</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-val">28.7 MB</div>
+              <div class="spec-lbl" data-zh="实机启动工作集（私有 6.1 MB）" data-en="Launch working set (6.1 MB private)">实机启动工作集（私有 6.1 MB）</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-val">18</div>
+              <div class="spec-lbl" data-zh="内置大模型厂商与本地 Ollama" data-en="Built-in AI vendors & local Ollama">内置大模型厂商与本地 Ollama</div>
+            </div>
+            <div class="spec-item">
+              <div class="spec-val">4</div>
+              <div class="spec-lbl" data-zh="Windows / Android / 鸿蒙 / iOS" data-en="Windows / Android / HarmonyOS / iOS">Windows / Android / 鸿蒙 / iOS</div>
+            </div>
+          </div>
         </div>
-        <p class="platform-note" id="platformNote">Windows Pro · 适合长文阅读、编辑和文件关联</p>
-        <div class="reader-window">
-          <div class="window-bar"><div class="traffic" aria-hidden="true"><i></i><i></i><i></i></div><div class="window-title"><span id="windowPlatform">MDre · Windows</span> · getting-started.md</div><span aria-hidden="true">⌕</span></div>
-          <div class="window-body">
-            <aside class="outline"><div class="outline-label">Outline</div><div class="outline-list"><span>开始使用</span><span>阅读与编辑</span><span>公式与图表</span><span>导出与分享</span></div></aside>
-            <article class="document">
-              <div class="document-kicker">MDre / getting-started.md</div><h2>把内容留在中心。</h2><p>打开本地文件，专注阅读；需要时，再进入编辑、搜索或导出。</p><div class="document-rule"></div>
-              <div class="document-grid">
-                <div class="document-block"><strong>Markdown</strong><div class="code-line"></div><div class="code-line short"></div><small>标题、表格、任务列表与代码高亮</small></div>
-                <div class="document-block"><strong>公式</strong><div class="formula">∫₀∞ e⁻ˣ² dx = √π / 2</div><small>KaTeX 增强渲染</small></div>
-                <div class="document-block"><strong>Mermaid</strong><div class="code-line"></div><div class="code-line short"></div><small>让结构和流程直接可见</small></div>
-                <div class="document-block"><strong>本地优先</strong><div class="code-line"></div><div class="code-line short"></div><small>无账号、无遥测、离线可读</small></div>
+
+        <!-- Interactive Live Tri-Mode Mini Workbench -->
+        <div class="workbench-wrap">
+          <div class="workbench" id="workbench" data-paper="qingzhu">
+            <div class="wb-bar">
+              <div class="wb-file">
+                <div class="wb-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+                <span>MDre-2.1.0-手记.md</span>
               </div>
-            </article>
+              <div class="wb-modes" role="tablist" aria-label="交互预览模式">
+                <button class="wb-mode-btn" role="tab" aria-selected="true" data-mode="read" data-zh="阅读模式" data-en="Reading">阅读模式</button>
+                <button class="wb-mode-btn" role="tab" aria-selected="false" data-mode="edit" data-zh="原位编辑" data-en="Live Edit">原位编辑</button>
+                <button class="wb-mode-btn" role="tab" aria-selected="false" data-mode="split" data-zh="源码分栏" data-en="Split Source">源码分栏</button>
+              </div>
+              <div class="wb-papers" aria-label="切换文档纸张主题">
+                <button class="wb-swatch" type="button" data-paper-btn="white" aria-pressed="false" title="纸白" style="background:#FFFFFF;"></button>
+                <button class="wb-swatch" type="button" data-paper-btn="warm" aria-pressed="false" title="暖纸" style="background:#FBF6EA;"></button>
+                <button class="wb-swatch" type="button" data-paper-btn="qingzhu" aria-pressed="true" title="青竹" style="background:#DCEBE3;"></button>
+                <button class="wb-swatch" type="button" data-paper-btn="night" aria-pressed="false" title="静夜" style="background:#18202B;"></button>
+              </div>
+            </div>
+
+            <div class="wb-body">
+              <aside class="wb-sidebar" aria-label="文档大纲">
+                <div class="wb-side-title" data-zh="标题导航" data-en="Outline">标题导航</div>
+                <ul class="wb-outline">
+                  <li class="active" data-zh="MDre 2.1.0 体验指南" data-en="MDre 2.1.0 Guide">MDre 2.1.0 体验指南</li>
+                  <li class="sub" data-zh="三态无缝切换" data-en="Tri-Mode Continuity">三态无缝切换</li>
+                  <li class="sub" data-zh="混合检索公式" data-en="Hybrid RRF Formula">混合检索公式</li>
+                  <li class="sub" data-zh="Rust 流式检索引擎" data-en="Rust Streaming Search">Rust 流式检索引擎</li>
+                </ul>
+              </aside>
+              <div class="wb-stage" id="wbStage">
+                <div class="wb-source-pane">
+                  <textarea class="wb-textarea" id="wbTextarea" aria-label="Markdown 源码交互输入" spellcheck="false"></textarea>
+                </div>
+                <div class="wb-doc-pane">
+                  <div class="wb-edit-hint" data-zh="你正在实时编辑预览中——可以直接点击下方正文尝试修改文字，体验原位落笔。" data-en="Live Edit active — click directly inside the document below to edit in place.">你正在实时编辑预览中——可以直接点击下方正文尝试修改文字，体验原位落笔。</div>
+                  <div class="wb-yaml">
+                    <span>author<b>Jensen Yao</b></span>
+                    <span>version<b>2.1.0</b></span>
+                    <span>tags<span class="wb-tag">Rust</span><span class="wb-tag">Tauri v2</span><span class="wb-tag">Local-First</span></span>
+                  </div>
+                  <article class="wb-rendered" id="wbRendered"></article>
+                </div>
+              </div>
+            </div>
+
+            <div class="wb-status">
+              <span id="wbStatus" data-zh="提示：点击上方切换「阅读 / 原位编辑 / 源码分栏」或右侧纸张底色" data-en="Try switching Reading / Live Edit / Split Source or paper themes above">提示：点击上方切换「阅读 / 原位编辑 / 源码分栏」或右侧纸张底色</span>
+              <span data-zh="100% 本地渲染 · Jensen Yao" data-en="100% Local Rendering · Jensen Yao">100% 本地渲染 · Jensen Yao</span>
+            </div>
           </div>
         </div>
       </div>
     </section>
-    <section class="band" id="features">
-      <div class="shell">
-        <div class="band-heading"><p class="eyebrow">What matters</p><h2>复杂格式，保持清楚。</h2><p class="lead">从一篇 Markdown 到一份 HTML、JSON 或 XML，MDre 用同一套安静、可扫描的阅读体验承接日常工作。</p></div>
-        <div class="feature-grid">
-          <article class="feature"><span class="feature-index">01</span><h3>打开即读</h3><p>支持 Markdown、HTML、TXT、JSON 与 XML，文件管理器和分享面板都能直接交给 MDre。</p></article>
-          <article class="feature"><span class="feature-index">02</span><h3>结构可见</h3><p>标题导航、折叠层级、搜索高亮和结构化模式，让长文与复杂数据有清晰的方向感。</p></article>
-          <article class="feature"><span class="feature-index">03</span><h3>表达完整</h3><p>公式、图片、代码、表格和 Mermaid 图表保持在同一份文档里，不必切换工具确认结果。</p></article>
-          <article class="feature"><span class="feature-index">04</span><h3>需要时再编辑</h3><p>预览和源码之间自由切换，支持基础格式编辑、搜索替换、保存、打印和 Word/PDF 导出。</p></article>
+
+    <!-- Story 1: Tri-mode Seamlessness -->
+    <section class="section" id="tri-mode">
+      <div class="container">
+        <div class="story">
+          <div>
+            <h2 data-zh="切模式不跳顶，搜索不断线。" data-en="Switch modes without losing your place.">切模式不跳顶，搜索不断线。</h2>
+            <p class="section-lead" data-zh="阅读长文最怕两件事：点一下编辑直接弹回第一行，搜到第 18 处切模式就从头再来。MDre 2.1 彻底重写了三态定位与统一检索引擎。" data-en="Editing long documents should never throw you back to line one. MDre 2.1 synchronizes viewport anchors, carets, and search matches seamlessly across all three modes.">阅读长文最怕两件事：点一下编辑直接弹回第一行，搜到第 18 处切模式就从头再来。MDre 2.1 彻底重写了三态定位与统一检索引擎。</p>
+            <ul class="story-points">
+              <li>
+                <strong data-zh="双击任意段落原位编辑" data-en="Double-click anywhere to edit in place">双击任意段落原位编辑</strong>
+                <span data-zh="在阅读态双击任意文字，或点击右下角「原地编辑」，精确锚定当前滚动位置与光标进入所见即所得编辑，保存（Ctrl+S）也不退出编辑态。" data-en="Double-click any paragraph or tap Edit Here to open Live Preview right at your scroll position. Saving with Ctrl+S keeps your flow intact.">在阅读态双击任意文字，或点击右下角「原地编辑」，精确锚定当前滚动位置与光标进入所见即所得编辑，保存（Ctrl+S）也不退出编辑态。</span>
+              </li>
+              <li>
+                <strong data-zh="源码分栏实时预览（Ctrl+Shift+V）" data-en="Source Split Live Preview (Ctrl+Shift+V)">源码分栏实时预览（Ctrl+Shift+V）</strong>
+                <span data-zh="桌面宽屏一键开启左源码、右渲染双栏预览，双栏按比例同步滚动，支持智能成对括号包裹与粘贴网址自动转为 Markdown 链接。" data-en="Side-by-side Markdown source and debounced live rendering with proportional scroll sync, smart pair wrapping, and paste-URL-to-link.">桌面宽屏一键开启左源码、右渲染双栏预览，双栏按比例同步滚动，支持智能成对括号包裹与粘贴网址自动转为 Markdown 链接。</span>
+              </li>
+              <li>
+                <strong data-zh="三态统一搜索 + 专业写作细节" data-en="Unified tri-mode search & writing polish">三态统一搜索 + 专业写作细节</strong>
+                <span data-zh="区分大小写、全词匹配、正则表达式、代码块高亮在三态下保持一致；内置命令面板（Ctrl+Shift+P）、Mermaid 点击灯箱放大、一键复制公众号/Word 富文本。" data-en="Consistent regex, whole-word, and code-block matching across modes, plus Command Palette (Ctrl+Shift+P), Mermaid zoom lightbox, and one-click rich text copy.">区分大小写、全词匹配、正则表达式、代码块高亮在三态下保持一致；内置命令面板（Ctrl+Shift+P）、Mermaid 点击灯箱放大、一键复制公众号/Word 富文本。</span>
+              </li>
+            </ul>
+          </div>
+          <figure class="plate" data-lightbox="assets/screenshot-split.png">
+            <img src="assets/screenshot-split.png" alt="MDre 2.1.0 源码分栏实时预览界面" loading="lazy">
+            <figcaption class="plate-caption">
+              <span data-zh="源码分栏实时预览 · YAML / Callout / KaTeX / Mermaid 同步渲染" data-en="Source Split Live Preview · YAML, Callout, KaTeX & Mermaid">源码分栏实时预览 · YAML / Callout / KaTeX / Mermaid 同步渲染</span>
+              <span data-zh="点击查看大图" data-en="Click to zoom">点击查看大图</span>
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>
-    <section class="band" id="privacy">
-      <div class="shell split">
-        <div><p class="eyebrow">Quiet by design</p><h2>你的文件，留在你的设备里。</h2><p class="lead">MDre 以本地文件为中心。阅读不要求账号，基础渲染不要求网络，界面也不会用无关的通知打断你。</p></div>
-        <div class="security-panel"><p>产品原则</p><ul class="security-list"><li><b>●</b><span>本地优先：文件和阅读状态由用户掌握。</span></li><li><b>●</b><span>无遥测：不会为了阅读行为建立画像。</span></li><li><b>●</b><span>可选择的 AI：只有配置后才调用外部接口。</span></li><li><b>●</b><span>跨平台：Windows、Android、HarmonyOS 共用阅读体验。</span></li></ul></div>
+
+    <!-- Story 2: Rust + Tauri v2 Benchmark -->
+    <section class="section" id="rust-core">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-zh="用 Rust 重写，把 92 MB 压到 4.66 MB。" data-en="Rewritten in Rust: from 92 MB down to 4.66 MB.">用 Rust 重写，把 92 MB 压到 4.66 MB。</h2>
+          <p class="section-lead" data-zh="我们用 Rust 与 Tauri v2 重构了 Windows 桌面外壳，并同步精简首屏核心脚本与运行时堆内存，让四端安装包与常驻内存全部轻装上阵。" data-en="By moving the desktop shell to Rust + Tauri v2 and trimming eager bundles and runtime heap across all platforms, MDre launches almost instantaneously with minimal memory overhead.">我们用 Rust 与 Tauri v2 重构了 Windows 桌面外壳，并同步精简首屏核心脚本与运行时堆内存，让四端安装包与常驻内存全部轻装上阵。</p>
+        </div>
+
+        <div class="bench-grid">
+          <div class="bench-bars">
+            <div class="bar-row">
+              <div class="bar-meta">
+                <strong data-zh="Windows 2.0.4 旧版安装包（Electron）" data-en="Windows 2.0.4 Legacy Installer (Electron)">Windows 2.0.4 旧版安装包（Electron）</strong>
+                <code>91.79 MB</code>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width:100%;"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-meta">
+                <strong data-zh="Windows 2.1.0 安装包（Rust + Tauri v2）" data-en="Windows 2.1.0 Installer (Rust + Tauri v2)">Windows 2.1.0 安装包（Rust + Tauri v2）</strong>
+                <code class="highlight">4.66 MB (-94.9%)</code>
+              </div>
+              <div class="bar-track"><div class="bar-fill rust" style="width:5.1%;"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-meta">
+                <strong data-zh="Windows 2.1.0 单文件便携版（免安装）" data-en="Windows 2.1.0 Single-File Portable">Windows 2.1.0 单文件便携版（免安装）</strong>
+                <code class="highlight">7.23 MB</code>
+              </div>
+              <div class="bar-track"><div class="bar-fill rust" style="width:7.9%;"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-meta">
+                <strong data-zh="HarmonyOS API 26 签名正式包" data-en="HarmonyOS API 26 Signed Package">HarmonyOS API 26 签名正式包</strong>
+                <code class="highlight">4.76 MB (-20.3%)</code>
+              </div>
+              <div class="bar-track"><div class="bar-fill rust" style="width:5.2%;"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-meta">
+                <strong data-zh="Android Standard / Pro 签名 APK" data-en="Android Standard / Pro Signed APK">Android Standard / Pro 签名 APK</strong>
+                <code class="highlight">6.20 MB</code>
+              </div>
+              <div class="bar-track"><div class="bar-fill rust" style="width:6.8%;"></div></div>
+            </div>
+          </div>
+
+          <div class="bench-notes">
+            <div class="bench-note">
+              <h3 data-zh="流式检索与连接池复用" data-en="Streaming search & pooled HTTP">流式检索与连接池复用</h3>
+              <p data-zh="Rust 后端使用 BufReader 逐行流式检索工作区、自动跳过 .git / node_modules / target 监听，并以进程级连接池复用 TLS 会话，防止大目录内存飙升。" data-en="Rust streams workspace search line-by-line with BufReader, ignores VCS/build folders in file watchers, and reuses a singleton TLS HTTP pool.">Rust 后端使用 BufReader 逐行流式检索工作区、自动跳过 .git / node_modules / target 监听，并以进程级连接池复用 TLS 会话，防止大目录内存飙升。</p>
+            </div>
+            <div class="bench-note">
+              <h3 data-zh="设置内可视化性能与内存管理" data-en="Built-in Memory & Cache Manager">设置内可视化性能与内存管理</h3>
+              <p data-zh="知识库按需延迟加载、向量 4 位量化压缩、撤销历史自动定界；设置页可随时查看实时堆占用并一键整理内存缓存（磁盘数据完好保留）。" data-en="Lazy-loaded knowledge base, 4-decimal quantized embeddings, bounded undo history, and one-click cache trimming directly inside Settings.">知识库按需延迟加载、向量 4 位量化压缩、撤销历史自动定界；设置页可随时查看实时堆占用并一键整理内存缓存（磁盘数据完好保留）。</p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
-    <section class="band download" id="download">
-      <div class="shell"><p class="eyebrow">Start with your documents</p><h2>现在就打开一篇。</h2><p class="lead">前往 GitHub Releases 获取 Windows、Android 与 HarmonyOS 版本。</p><div class="download-actions"><a class="button primary" href="https://github.com/Jensen-Yao/MDre/releases">查看全部版本</a><a class="button secondary" href="https://github.com/Jensen-Yao/MDre">查看 GitHub</a></div></div>
+
+    <!-- Story 3: Local Knowledge Base & 18 AI Vendors -->
+    <section class="section" id="knowledge">
+      <div class="container">
+        <div class="story reverse">
+          <figure class="plate" data-lightbox="assets/screenshot-kb-rag.png">
+            <img src="assets/screenshot-kb-rag.png" alt="MDre 2.1.0 本地知识库与带引用 RAG 问答" loading="lazy">
+            <figcaption class="plate-caption">
+              <span data-zh="本地知识库 · 离线 BM25 + 混合向量 RRF + 带引用芯片 RAG 问答" data-en="Local Knowledge Base · Offline BM25 + Hybrid Vector RRF + Grounded Citations">本地知识库 · 离线 BM25 + 混合向量 RRF + 带引用芯片 RAG 问答</span>
+              <span data-zh="点击查看大图" data-en="Click to zoom">点击查看大图</span>
+            </figcaption>
+          </figure>
+          <div>
+            <h2 data-zh="100% 本地知识库，自带 18 家大模型。" data-en="100% local knowledge base with 18 AI providers.">100% 本地知识库，自带 18 家大模型。</h2>
+            <p class="section-lead" data-zh="在桌面端与 Pro 版中，把你的本地 Markdown 文件夹变成随时可查、可追问、带原文出处引用的个人知识库——所有索引与向量均保存在本机 IndexedDB。" data-en="Turn any local Markdown folder into a searchable, citable knowledge base on Desktop & Pro. Indexes and quantized embeddings stay strictly on your own machine.">在桌面端与 Pro 版中，把你的本地 Markdown 文件夹变成随时可查、可追问、带原文出处引用的个人知识库——所有索引与向量均保存在本机 IndexedDB。</p>
+            <ul class="story-points">
+              <li>
+                <strong data-zh="离线 BM25 + 混合语义向量（RRF）" data-en="Offline BM25 + Hybrid Vector RRF">离线 BM25 + 混合语义向量（RRF）</strong>
+                <span data-zh="断网状态即可毫秒级中英文检索；配置 Ollama / 硅基流动 / OpenAI / 通义向量模型后，一键构建语义向量实现精准召回。" data-en="Instant offline bilingual BM25 search out of the box, with optional hybrid vector RRF using Ollama, SiliconFlow, OpenAI, or Qwen embeddings.">断网状态即可毫秒级中英文检索；配置 Ollama / 硅基流动 / OpenAI / 通义向量模型后，一键构建语义向量实现精准召回。</span>
+              </li>
+              <li>
+                <strong data-zh="带溯源引用的 RAG 问答与知识地图（MOC）" data-en="Grounded RAG Q&A & Map of Content">带溯源引用的 RAG 问答与知识地图（MOC）</strong>
+                <span data-zh="AI 回答附带 [1][2] 章节来源卡片，点一下直达原文档行位；支持一键生成 MOC 知识总览与整库 JSON 备份迁移。" data-en="Clickable [1][2] citation chips jump straight to source headings and lines, plus one-click MOC generation and JSON backup export/import.">AI 回答附带 [1][2] 章节来源卡片，点一下直达原文档行位；支持一键生成 MOC 知识总览与整库 JSON 备份迁移。</span>
+              </li>
+            </ul>
+            <div class="vendor-cloud" aria-label="内置支持的 18 家大模型厂商">
+              <span class="vendor-chip primary">DeepSeek</span>
+              <span class="vendor-chip primary">通义千问 Qwen</span>
+              <span class="vendor-chip primary">Anthropic Claude</span>
+              <span class="vendor-chip primary">OpenAI</span>
+              <span class="vendor-chip primary">Google Gemini</span>
+              <span class="vendor-chip primary">Ollama 本地</span>
+              <span class="vendor-chip">Kimi 月之暗面</span>
+              <span class="vendor-chip">智谱 GLM</span>
+              <span class="vendor-chip">豆包火山</span>
+              <span class="vendor-chip">MiniMax</span>
+              <span class="vendor-chip">硅基流动</span>
+              <span class="vendor-chip">百川</span>
+              <span class="vendor-chip">xAI Grok</span>
+              <span class="vendor-chip">Groq</span>
+              <span class="vendor-chip">Mistral</span>
+              <span class="vendor-chip">OpenRouter</span>
+              <span class="vendor-chip">LM Studio</span>
+              <span class="vendor-chip" data-zh="自定义兼容接口" data-en="Custom OpenAI-Compatible">自定义兼容接口</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Download Matrix -->
+    <section class="section" id="download">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-zh="下载 MDre 2.1.0" data-en="Download MDre 2.1.0">下载 MDre 2.1.0</h2>
+          <p class="section-lead" data-zh="覆盖 Windows、Android、HarmonyOS 与 iOS。所有正式发行包均托管于 GitHub Releases，校验清晰、随时获取。" data-en="Available across Windows, Android, HarmonyOS, and iOS. All signed packages are published directly on GitHub Releases.">覆盖 Windows、Android、HarmonyOS 与 iOS。所有正式发行包均托管于 GitHub Releases，校验清晰、随时获取。</p>
+        </div>
+
+        <div class="download-layout">
+          <div class="dl-table-wrap">
+            <div class="dl-row">
+              <div>
+                <div class="dl-title" data-zh="Windows 安装版（Rust + Tauri v2）" data-en="Windows Installer (Rust + Tauri v2)">Windows 安装版（Rust + Tauri v2）</div>
+                <div class="dl-desc" data-zh="64 位 NSIS 安装器，自动注册 9 种文档关联，完整内置本地知识库与 AI" data-en="x64 NSIS setup with 9 file associations, Local KB & 18 AI providers">64 位 NSIS 安装器，自动注册 9 种文档关联，完整内置本地知识库与 AI</div>
+              </div>
+              <div class="dl-size">4.66 MB</div>
+              <a class="btn btn-primary btn-sm" href="https://github.com/Jensen-Yao/MDre/releases/download/v2.1.0/MDre-Windows-2.1.0-Setup.exe" data-zh="下载安装版" data-en="Setup .exe">下载安装版</a>
+            </div>
+            <div class="dl-row">
+              <div>
+                <div class="dl-title" data-zh="Windows 单文件便携版" data-en="Windows Portable Single-File">Windows 单文件便携版</div>
+                <div class="dl-desc" data-zh="免安装单文件可执行程序，拷入 U 盘或工作目录双击即开" data-en="Zero-install single executable ready on double-click">免安装单文件可执行程序，拷入 U 盘或工作目录双击即开</div>
+              </div>
+              <div class="dl-size">7.23 MB</div>
+              <a class="btn btn-secondary btn-sm" href="https://github.com/Jensen-Yao/MDre/releases/download/v2.1.0/MDre-Windows-2.1.0-Portable.exe" data-zh="下载便携版" data-en="Portable .exe">下载便携版</a>
+            </div>
+            <div class="dl-row">
+              <div>
+                <div class="dl-title" data-zh="Android 标准版（Standard）" data-en="Android Standard Edition">Android 标准版（Standard）</div>
+                <div class="dl-desc" data-zh="纯净本地阅读、原位编辑与多格式导出，零隐私弹窗、不采集设备码" data-en="Clean local reader & editor with zero device ID collection">纯净本地阅读、原位编辑与多格式导出，零隐私弹窗、不采集设备码</div>
+              </div>
+              <div class="dl-size">6.20 MB</div>
+              <a class="btn btn-secondary btn-sm" href="https://github.com/Jensen-Yao/MDre/releases/download/v2.1.0/MDre-Android-2.1.0-standard.apk" data-zh="下载 APK" data-en="Standard APK">下载 APK</a>
+            </div>
+            <div class="dl-row">
+              <div>
+                <div class="dl-title" data-zh="Android Pro 版" data-en="Android Pro Edition">Android Pro 版</div>
+                <div class="dl-desc" data-zh="支持 18 厂商大模型 API、本地知识库检索问答与离线授权" data-en="Includes 18-vendor AI API, local Knowledge Base & offline license">支持 18 厂商大模型 API、本地知识库检索问答与离线授权</div>
+              </div>
+              <div class="dl-size">6.21 MB</div>
+              <a class="btn btn-secondary btn-sm" href="https://github.com/Jensen-Yao/MDre/releases/download/v2.1.0/MDre-Android-2.1.0-pro.apk" data-zh="下载 Pro APK" data-en="Pro APK">下载 Pro APK</a>
+            </div>
+            <div class="dl-row">
+              <div>
+                <div class="dl-title" data-zh="HarmonyOS 正式版（API 26）" data-en="HarmonyOS Release (API 26)">HarmonyOS 正式版（API 26）</div>
+                <div class="dl-desc" data-zh="适配手机、平板与 2in1 设备，支持多文件导入、本地知识库与 AI" data-en="Signed API 26 release for phones, tablets, and 2-in-1 devices">适配手机、平板与 2in1 设备，支持多文件导入、本地知识库与 AI</div>
+              </div>
+              <div class="dl-size">4.76 MB</div>
+              <a class="btn btn-secondary btn-sm" href="https://github.com/Jensen-Yao/MDre/releases/download/v2.1.0/MDre-HarmonyOS-2.1.0.app" data-zh="下载 .app" data-en="Harmony .app">下载 .app</a>
+            </div>
+          </div>
+
+          <div>
+            <figure class="mobile-frame" data-lightbox="assets/screenshot-mobile.png">
+              <img src="assets/screenshot-mobile.png" alt="MDre 2.1.0 移动端阅读与原地编辑" loading="lazy">
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Local-First Privacy -->
+    <section class="section" id="privacy">
+      <div class="container privacy-grid">
+        <div>
+          <h2 data-zh="文档留在你的设备，决定权也留在你手里。" data-en="Your files stay on your device. So does control.">文档留在你的设备，决定权也留在你手里。</h2>
+          <p class="section-lead" data-zh="MDre 参考了常见 Markdown 阅读器与写作工具的核心取舍，坚持克制、透明与本地优先，不强制云同步，不追踪你的阅读与写作习惯。" data-en="MDre keeps the scope disciplined and transparent: no accounts, no background cloud sync, and no usage tracking.">MDre 参考了常见 Markdown 阅读器与写作工具的核心取舍，坚持克制、透明与本地优先，不强制云同步，不追踪你的阅读与写作习惯。</p>
+          <div class="policy-links">
+            <a href="https://github.com/Jensen-Yao/MDre/blob/main/MDre%20agreement.md" data-zh="阅读标准版隐私政策" data-en="Standard Privacy Policy">阅读标准版隐私政策</a>
+            <a href="https://github.com/Jensen-Yao/MDre/blob/main/MDre%20Pro%20agreement.md" data-zh="阅读 Pro 版隐私政策" data-en="Pro Privacy Policy">阅读 Pro 版隐私政策</a>
+          </div>
+        </div>
+        <ul class="privacy-list">
+          <li>
+            <strong data-zh="零账号 · 零遥测 · 零广告" data-en="No accounts, no telemetry, no ads">零账号 · 零遥测 · 零广告</strong>
+            <span data-zh="基础阅读、编辑、大纲、导出、离线 BM25 知识库检索均可在完全断网环境下运行。" data-en="Reading, editing, outlines, exports, and offline BM25 search run completely offline.">基础阅读、编辑、大纲、导出、离线 BM25 知识库检索均可在完全断网环境下运行。</span>
+          </li>
+          <li>
+            <strong data-zh="严格 HTML 安全净化" data-en="Strict HTML sanitization">严格 HTML 安全净化</strong>
+            <span data-zh="本地预览 HTML 或 Markdown 内嵌标签时，始终禁止 script、iframe、object、embed 与 base 危险标签。" data-en="HTML and Markdown rendering strictly blocks script, iframe, object, embed, and base tags.">本地预览 HTML 或 Markdown 内嵌标签时，始终禁止 script、iframe、object、embed 与 base 危险标签。</span>
+          </li>
+          <li>
+            <strong data-zh="按需调用自配 AI / 本地 Ollama" data-en="Opt-in AI & local Ollama support">按需调用自配 AI / 本地 Ollama</strong>
+            <span data-zh="仅在你主动配置接口并点击提问、翻译或构建向量时才发出请求，支持直连本机 Ollama / LM Studio 全离线 AI。" data-en="Requests are sent only when you trigger them, with first-class support for local Ollama and LM Studio.">仅在你主动配置接口并点击提问、翻译或构建向量时才发出请求，支持直连本机 Ollama / LM Studio 全离线 AI。</span>
+          </li>
+        </ul>
+      </div>
     </section>
   </main>
-  <footer class="footer"><div class="shell footer-inner"><span>MDre · Jensen Yao</span><span>轻量 Markdown / HTML 阅读器</span></div></footer>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>MDre 2.1.0 · Jensen Yao</span>
+      <div class="footer-links">
+        <a href="https://github.com/Jensen-Yao/MDre" data-zh="GitHub 主页" data-en="GitHub">GitHub 主页</a>
+        <a href="https://github.com/Jensen-Yao/MDre/releases" data-zh="全部发行版" data-en="Releases">全部发行版</a>
+        <a href="https://github.com/Jensen-Yao/MDre/issues" data-zh="问题反馈" data-en="Issues">问题反馈</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+    <img id="lightboxImg" src="" alt="Preview">
+  </div>
+
   <script>
     const root = document.documentElement;
-    const themeButton = document.getElementById('themeButton');
-    const languageButton = document.getElementById('languageButton');
-    const platformNote = document.getElementById('platformNote');
-    const windowPlatform = document.getElementById('windowPlatform');
-    const notes = { Windows: 'Windows Pro · 适合长文阅读、编辑和文件关联', Android: 'Android · 适合随身阅读、分享和快速编辑', HarmonyOS: 'HarmonyOS · 适合手机、平板和可折叠设备' };
-    const notesEn = { Windows: 'Windows Pro · Long-form reading, editing, and file association', Android: 'Android · Reading, sharing, and quick edits on the go', HarmonyOS: 'HarmonyOS · Phones, tablets, and foldable devices' };
-    let language = 'zh';
-    function setTheme(theme) { root.dataset.theme = theme; localStorage.setItem('mdre-theme', theme); themeButton.textContent = theme === 'dark' ? '☼' : '◐'; themeButton.setAttribute('aria-label', theme === 'dark' ? '切换到浅色外观' : '切换到深色外观'); }
-    setTheme(localStorage.getItem('mdre-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
-    themeButton.addEventListener('click', () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
-    document.querySelectorAll('[data-platform]').forEach((tab) => {
-      tab.addEventListener('click', () => {
-        document.querySelectorAll('[data-platform]').forEach((item) => item.setAttribute('aria-selected', item === tab ? 'true' : 'false'));
-        const platform = tab.dataset.platform;
-        platformNote.textContent = language === 'zh' ? notes[platform] : notesEn[platform];
-        windowPlatform.textContent = 'MDre · ' + platform;
+    const themeBtn = document.getElementById('themeBtn');
+    const langBtn = document.getElementById('langBtn');
+    const metaThemeColor = document.getElementById('metaThemeColor');
+    const workbench = document.getElementById('workbench');
+    const wbStage = document.getElementById('wbStage');
+    const wbTextarea = document.getElementById('wbTextarea');
+    const wbRendered = document.getElementById('wbRendered');
+    const wbStatus = document.getElementById('wbStatus');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+
+    const DEMO_MD_ZH = `## 打开即读，随处落笔
+
+> [!TIP] 三态无缝切换
+> 双击任意段落原位进入编辑，绝不跳回顶部；切换阅读、编辑与源码分栏时，视口与搜索始终保持连续。
+
+### 混合语义检索（RRF）
+
+支持离线 BM25 全文检索，并可叠加本机 Ollama 或云端 Embedding 向量模型：
+
+$$ RRF(d) = 1 / (k + r_BM25) + 1.35 / (k + r_Vector) $$
+
+### Rust 轻量桌面内核
+
+\`\`\`rust
+// Windows 安装包仅 4.66 MB · 启动工作集 28.7 MB
+pub fn search_workspace(root: &Path, query: &str) -> Vec<Hit>
+\`\`\``;
+
+    const DEMO_MD_EN = `## Open ready to read. Edit right where you are.
+
+> [!TIP] Seamless Tri-Mode Continuity
+> Double-click any paragraph to edit right at your scroll position. Your viewport and active search hit stay locked across Reading, Live Edit, and Split Source.
+
+### Hybrid Semantic Search (RRF)
+
+Works offline with BM25 out of the box, or pairs with local Ollama / cloud embeddings:
+
+$$ RRF(d) = 1 / (k + r_BM25) + 1.35 / (k + r_Vector) $$
+
+### Rust + Tauri v2 Native Shell
+
+\`\`\`rust
+// 4.66 MB Windows installer · 28.7 MB launch working set
+pub fn search_workspace(root: &Path, query: &str) -> Vec<Hit>
+\`\`\``;
+
+    let lang = 'zh';
+    let currentMode = 'read';
+    let demoSource = DEMO_MD_ZH;
+
+    function escapeHtml(s) {
+      return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function renderMiniMarkdown(md) {
+      const lines = md.replace(/\r\n?/g, '\n').split('\n');
+      let html = '';
+      let inCode = false;
+      let codeLines = [];
+      let i = 0;
+      while (i < lines.length) {
+        const line = lines[i];
+        if (line.trim().startsWith('```')) {
+          if (!inCode) {
+            inCode = true;
+            codeLines = [];
+          } else {
+            inCode = false;
+            html += '<pre class="wb-code"><code>' + escapeHtml(codeLines.join('\n')) + '</code></pre>';
+          }
+          i += 1;
+          continue;
+        }
+        if (inCode) {
+          codeLines.push(line);
+          i += 1;
+          continue;
+        }
+        if (line.startsWith('## ')) {
+          html += '<h2>' + escapeHtml(line.slice(3)) + '</h2>';
+        } else if (line.startsWith('### ')) {
+          html += '<h3>' + escapeHtml(line.slice(4)) + '</h3>';
+        } else if (line.startsWith('> [!TIP]')) {
+          const title = line.replace('> [!TIP]', '').trim() || 'TIP';
+          const body = [];
+          while (i + 1 < lines.length && lines[i + 1].startsWith('>')) {
+            i += 1;
+            body.push(lines[i].replace(/^>\s?/, ''));
+          }
+          html += '<div class="wb-callout"><strong>✦ ' + escapeHtml(title) + '</strong>' + escapeHtml(body.join(' ')) + '</div>';
+        } else if (line.trim().startsWith('$$') && line.trim().endsWith('$$')) {
+          const expr = line.trim().slice(2, -2).trim();
+          html += '<div class="wb-formula">' + escapeHtml(expr) + '</div>';
+        } else if (line.trim()) {
+          html += '<p>' + escapeHtml(line) + '</p>';
+        }
+        i += 1;
+      }
+      return html;
+    }
+
+    function syncWorkbenchRender() {
+      wbTextarea.value = demoSource;
+      wbRendered.innerHTML = renderMiniMarkdown(demoSource);
+    }
+
+    function setWorkbenchMode(mode) {
+      currentMode = mode;
+      document.querySelectorAll('[data-mode]').forEach((btn) => {
+        btn.setAttribute('aria-selected', btn.dataset.mode === mode ? 'true' : 'false');
+      });
+      wbStage.classList.toggle('split', mode === 'split');
+      wbStage.classList.toggle('editing', mode === 'edit');
+      wbRendered.contentEditable = mode === 'edit' ? 'true' : 'false';
+      if (mode === 'split') {
+        wbStatus.textContent = lang === 'zh'
+          ? '源码分栏已开启：在左侧修改 Markdown，右侧立即同步渲染'
+          : 'Split Source active: edit Markdown on the left to see live rendering on the right';
+      } else if (mode === 'edit') {
+        wbStatus.textContent = lang === 'zh'
+          ? '原位编辑已开启：直接点击正文修改文字，视口保持原地不动'
+          : 'Live Edit active: click anywhere in the document to edit without scrolling to top';
+      } else {
+        wbStatus.textContent = lang === 'zh'
+          ? '提示：点击上方切换「阅读 / 原位编辑 / 源码分栏」或右侧纸张底色'
+          : 'Try switching Reading / Live Edit / Split Source or paper themes above';
+      }
+    }
+
+    document.querySelectorAll('[data-mode]').forEach((btn) => {
+      btn.addEventListener('click', () => setWorkbenchMode(btn.dataset.mode));
+    });
+
+    wbTextarea.addEventListener('input', () => {
+      demoSource = wbTextarea.value;
+      wbRendered.innerHTML = renderMiniMarkdown(demoSource);
+    });
+
+    document.querySelectorAll('[data-paper-btn]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const paper = btn.dataset.paperBtn;
+        workbench.dataset.paper = paper;
+        document.querySelectorAll('[data-paper-btn]').forEach((item) => {
+          item.setAttribute('aria-pressed', item === btn ? 'true' : 'false');
+        });
       });
     });
-    languageButton.addEventListener('click', () => {
-      language = language === 'zh' ? 'en' : 'zh';
-      document.documentElement.lang = language === 'zh' ? 'zh-CN' : 'en';
-      languageButton.textContent = language === 'zh' ? 'EN' : '中文';
-      document.querySelectorAll('[data-zh][data-en]').forEach((node) => { node.textContent = node.dataset[language]; });
-      const selected = document.querySelector('[data-platform][aria-selected="true"]')?.dataset.platform || 'Windows';
-      platformNote.textContent = language === 'zh' ? notes[selected] : notesEn[selected];
+
+    function applyTheme(theme) {
+      root.dataset.theme = theme;
+      localStorage.setItem('mdre-site-theme', theme);
+      metaThemeColor.setAttribute('content', theme === 'dark' ? '#0F1413' : '#F7F8F7');
+      themeBtn.textContent = lang === 'zh'
+        ? (theme === 'dark' ? '浅色' : '暗色')
+        : (theme === 'dark' ? 'Light' : 'Dark');
+    }
+
+    function applyLang(nextLang) {
+      lang = nextLang;
+      root.lang = lang === 'zh' ? 'zh-CN' : 'en';
+      langBtn.textContent = lang === 'zh' ? 'EN' : '中文';
+      document.title = lang === 'zh' ? 'MDre — 打开即读，随处落笔' : 'MDre — Open ready to read. Edit right where you are.';
+      document.querySelectorAll('[data-zh][data-en]').forEach((el) => {
+        el.textContent = el.dataset[lang];
+      });
+      demoSource = lang === 'zh' ? DEMO_MD_ZH : DEMO_MD_EN;
+      syncWorkbenchRender();
+      setWorkbenchMode(currentMode);
+      applyTheme(root.dataset.theme || 'light');
+    }
+
+    themeBtn.addEventListener('click', () => {
+      applyTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
     });
+
+    langBtn.addEventListener('click', () => {
+      applyLang(lang === 'zh' ? 'en' : 'zh');
+    });
+
+    document.querySelectorAll('[data-lightbox]').forEach((el) => {
+      el.addEventListener('click', () => {
+        lightboxImg.src = el.dataset.lightbox;
+        lightbox.classList.add('open');
+      });
+    });
+
+    lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') lightbox.classList.remove('open');
+    });
+
+    const savedTheme = localStorage.getItem('mdre-site-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    syncWorkbenchRender();
+    applyTheme(savedTheme);
   </script>
 </body>
 </html>

@@ -1,49 +1,121 @@
-# MDre
+<div align="center">
 
-![MDre](assets/mdre-icon.png)
+<img src="assets/mdre-icon.png" alt="MDre Logo" width="88" height="88" />
 
-**轻量、直接、本地优先的 Markdown / HTML 阅读器。**
+# MDre 2.1
 
-[产品首页](https://jensen-yao.github.io/MDre/) · [下载 Releases](https://github.com/Jensen-Yao/MDre/releases) · [English](readme.en.md)
+**轻量、直接、本地优先的跨平台 Markdown 写作、阅读与知识库工具**
 
-## 产品定位
+桌面端基于 **Rust + Tauri v2** 全面重写：安装包仅 **4.66 MB**（较旧版缩小 **94.9%**），启动常驻工作集 **28.7 MB**，私有内存仅 **6.1 MB**。
 
-MDre 面向 Windows、Android 和 HarmonyOS，帮助你快速打开、阅读、编辑和导出本地文档。
+[![Release](https://img.shields.io/badge/Release-v2.1.0-1F6F5F?style=flat-square)](https://github.com/Jensen-Yao/MDre/releases/tag/v2.1.0)
+[![Windows Rust](https://img.shields.io/badge/Windows-Rust%20%2F%20Tauri%204.66%20MB-1F6F5F?style=flat-square)](https://github.com/Jensen-Yao/MDre/releases/tag/v2.1.0)
+[![Android](https://img.shields.io/badge/Android-6.20%20MB-2E7D6F?style=flat-square)](https://github.com/Jensen-Yao/MDre/releases/tag/v2.1.0)
+[![HarmonyOS](https://img.shields.io/badge/HarmonyOS%20API%2026-4.76%20MB-2E7D6F?style=flat-square)](https://github.com/Jensen-Yao/MDre/releases/tag/v2.1.0)
+[![Local-First](https://img.shields.io/badge/Privacy-100%25%20Local--First-334155?style=flat-square)](#隐私与本地优先)
 
-本软件参考了市面上常见 MD 阅读器软件的功能取舍，比如 Obsidian 的基础阅读功能，开发出一个更轻量、更直接的日常阅读工具。
+[产品官网 (jensen-yao.github.io/MDre)](https://jensen-yao.github.io/MDre/) · [立即下载 v2.1.0](https://github.com/Jensen-Yao/MDre/releases/tag/v2.1.0) · [English README](readme.en.md)
 
-## 功能
+<br />
 
-- 打开 MD、Markdown、TXT、HTML、JSON 和 XML 等常见文档。
-- 支持 Markdown 表格、任务列表、删除线、代码高亮、KaTeX 公式、Mermaid 图和本地图片。
-- 支持 HTML 安全过滤，禁止 script、iframe、object、embed 和 base 等危险标签。
-- 支持标题导航、折叠层级、全文搜索、高亮、搜索替换和最近文件。
-- 支持预览态基础编辑、源码编辑、撤销重做、保存、打印以及 Word/PDF 导出。
-- JSON/XML 自动进入结构化阅读模式，可按层级浏览、折叠和排序。
-- 支持 Windows、Android、HarmonyOS 的文件管理器打开和系统分享打开。
-- Pro 版本支持可配置的 AI、翻译和模型 API；基础阅读不依赖账号。
-- 本地优先、无遥测，适合离线阅读和日常文档处理。
+<img src="assets/screenshot-reading.png" alt="MDre 2.1.0 阅读界面：YAML 卡片、Callout、公式与 Mermaid 图表" width="100%" />
 
-## 版本
+</div>
 
-| 平台 | 版本 | 说明 |
-| --- | --- | --- |
-| Windows | Pro 2.0.0 | 安装版，支持文件关联、编辑和导出 |
-| Android | 2.0.0 | 普通版，不包含 Pro API 配置 |
-| Android | Pro 2.0.0 | 支持授权、AI 和翻译接口配置 |
-| HarmonyOS | 2.0.0 | 手机、平板及兼容设备 |
+---
 
-请从 [Releases](https://github.com/Jensen-Yao/MDre/releases) 下载对应平台版本。Windows 精简安装版约 92 MB；Android 安装包约 6.5 MB，实际大小会随签名和版本变化。
+## 为什么选择 MDre？
 
-## 隐私
+MDre 面向 **Windows、Android、HarmonyOS 与 iOS**，参考市面上常见 Markdown 阅读器与写作工具（如 Typora、Obsidian）的核心体验取舍，打造一款**打开即读、随处落笔、克制轻量、100% 本地优先**的日常文档工作台。
 
-MDre 的基础阅读功能以本地文件为中心，不要求注册账号，也不上传文档内容。使用翻译或 AI 功能时，只有在用户主动配置并发起请求后，选中文本或请求内容才会发送到所配置的服务商。
+无须云账号、无须插件配置、拒绝遥测上报——双击文件立刻进入安静的阅读与写作状态。
 
-- [普通版隐私政策](<MDre agreement.md>)
-- [Pro 版隐私政策](<MDre Pro agreement.md>)
+---
 
-## 开发者
+## 2.1.0 核心升级亮点
 
-Jensen Yao
+### 1. Rust + Tauri v2 极致轻量桌面端
 
-产品首页：[jensen-yao.github.io/MDre](https://jensen-yao.github.io/MDre/)
+我们将 Windows 桌面端从旧架构全面重写为 **Rust + Tauri v2** 原生内核，并完成了全栈首屏包体精简、流式工作区检索与本地内存治理：
+
+| 对比指标 | 2.0.4 旧版 | **2.1.0 Rust / Tauri v2** | 优化幅度 |
+| --- | ---: | ---: | ---: |
+| Windows 安装包（Setup） | 91.79 MB | **4.66 MB** | **-94.9%** |
+| Windows 便携单文件（Portable） | — | **7.23 MB** | 免安装即开即用 |
+| Windows 实机启动内存（工作集 / 私有） | ~165 MB | **28.7 MB / 6.1 MB** | **-82% 以上** |
+| 首屏核心 JS 体积 | 1,972 kB | **1,216 kB** | **-38.3%** |
+| HarmonyOS API 26 签名包 | 5.97 MB | **4.76 MB** | **-20.3%** |
+| Android Standard / Pro APK | 6.44 MB | **6.20 MB / 6.21 MB** | 更小更快 |
+
+### 2. 三态无缝编辑与统一搜索（绝不跳回顶部）
+
+- **双击任意段落原位编辑**：阅读长文档时，双击任意段落或点击右下角「原地编辑」，立刻在当前视口位置进入所见即所得（Live Preview）编辑并定位光标，不再跳回文档顶部。
+- **源码分栏实时预览（`Ctrl+Shift+V`）**：桌面宽屏支持左侧源码编辑、右侧实时渲染，双栏按比例联动滚动；支持智能成对括号包裹、粘贴网址自动转 Markdown 链接与列表回车自动续行。
+- **三态统一检索引擎**：阅读态、实时编辑态、源码态共享同一套正则与高亮引擎（区分大小写 / 全词匹配 / 正则表达式 / 跨粗体斜体短语 / 代码块精准高亮），**搜索过程中自由切换三种模式或 `Ctrl+S` 保存，始终停留在当前命中项**。
+
+<img src="assets/screenshot-split.png" alt="MDre 2.1.0 源码分栏实时预览" width="100%" />
+
+### 3. 对齐专业写作工具的日常细节
+
+- **命令面板与快速跳转（`Ctrl+Shift+P`）**：一屏检索全部命令、大纲标题与工作区文件。
+- **YAML Front-Matter 卡片 & Callout 提示框**：自动将头部 YAML 元数据渲染为精致卡片，原生支持 `[!NOTE]` / `[!TIP]` / `[!IMPORTANT]` / `[!WARNING]` / `[!CAUTION]`。
+- **阅读体验细节**：顶部阅读进度条、浮动回到顶部、点击底部统计展开详细字数与预计阅读时长、任务清单阅读态直接勾选、图片与 Mermaid 图表点击灯箱滚轮缩放、专注模式（`F8`）段落柔焦、打字机居中模式（`F9`）。
+- **一键复制富文本 & 多格式导出**：支持「复制富文本」直接粘贴至公众号、Word、飞书与 Notion；导出中心支持 PDF、Word (`.docx`)、独立 HTML、OPML、纯文本等格式（Windows 自动接入本机 Pandoc）。
+- **性能与内存管理面板**：设置页实时查看文档内存、撤销历史、知识库堆占用与本地存储，支持一键整理内存与清理缓存（保留磁盘索引数据）。
+
+### 4. 本地知识库 & 18 家内置大模型 API（桌面端 & Pro 版）
+
+- **100% 本地知识库（IndexedDB 按需延迟加载）**：支持索引整个工作区文件夹、收录当前文档或批量导入 Markdown/文本；内置离线中英文 **BM25 全文检索**，也可配置 Embedding 向量模型启用 **BM25 + 语义向量混合检索（RRF 融合）**，向量经 4 位量化压缩节省内存。
+- **带溯源引用的 RAG 问答与知识地图（MOC）**：AI 回答自动附带 `[1]`、`[2]` 章节来源芯片，点击直达对应原文档行位；支持一键生成知识地图 MOC 笔记、问答归档为 Markdown 与完整 JSON 备份导入导出。
+- **18 家内置大模型厂商 + 多配置方案**：覆盖 DeepSeek、通义千问、Kimi、智谱 GLM、豆包火山、MiniMax、硅基流动、百川、OpenAI、Anthropic Claude（原生 Messages 协议）、Google Gemini、xAI Grok、Groq、Mistral、OpenRouter、Ollama 本地模型、LM Studio 与自定义 OpenAI 兼容接口；支持 API 连通性一键测试与深度思考链折叠展示。
+
+<img src="assets/screenshot-kb-rag.png" alt="MDre 2.1.0 本地知识库与带引用 RAG 问答" width="100%" />
+
+---
+
+## 跨平台展示
+
+| 桌面端（Rust / Tauri v2） | 移动端（Android / HarmonyOS / iOS） |
+| :---: | :---: |
+| <img src="assets/screenshot-reading.png" alt="桌面端阅读" width="640" /> | <img src="assets/screenshot-mobile.png" alt="移动端适配" width="215" /> |
+
+---
+
+## 下载安装（v2.1.0）
+
+前往 [GitHub Releases v2.1.0](https://github.com/Jensen-Yao/MDre/releases/tag/v2.1.0) 获取各平台正式安装包：
+
+| 平台 | 文件 | 体积 | 说明 |
+| --- | --- | ---: | --- |
+| **Windows 安装版** | `MDre-Windows-2.1.0-Setup.exe` | **4.66 MB** | Rust + Tauri v2 原生安装器，含全套文件关联、本地知识库与 AI |
+| **Windows 便携版** | `MDre-Windows-2.1.0-Portable.exe` | **7.23 MB** | 免安装单文件可执行程序，随身携带即点即用 |
+| **Android 标准版** | `MDre-Android-2.1.0-standard.apk` | **6.20 MB** | 专注纯净本地阅读、编辑与导出，零隐私弹窗、不采集设备码 |
+| **Android Pro 版** | `MDre-Android-2.1.0-pro.apk` | **6.21 MB** | 包含 18 厂商 AI、本地知识库与离线授权绑定 |
+| **HarmonyOS 正式版** | `MDre-HarmonyOS-2.1.0.app` | **4.76 MB** | 适配 HarmonyOS API 26，支持手机 / 平板 / 2in1 设备与多文件选择 |
+| **iOS (Expo)** | 源码同步至 `2.1.0` | — | 支持通过 EAS Build 构建 TestFlight 版本 |
+
+> **支持格式**：`.md`、`.markdown`、`.mdown`、`.mkd`、`.txt`、`.html`、`.htm`、`.json`、`.xml`（JSON/XML 自动进入可折叠、可排序的结构化树形视图）。
+
+---
+
+## 隐私与本地优先
+
+MDre 始终坚持**本地优先**原则：
+
+- 基础阅读、编辑、搜索、导出与离线知识库检索 **100% 在本地完成**，无账号体系、无云同步、无遥测与广告。
+- HTML 渲染严格执行白名单安全过滤，禁止 `script`、`iframe`、`object`、`embed`、`base` 等危险标签。
+- 仅在用户主动配置 API Key（或本地 Ollama 地址）并手动点击 AI / 翻译 / 向量化按钮时，才会向所选服务商发送当前请求内容。
+
+相关政策文档：
+- [MDre 标准版隐私政策](<MDre agreement.md>)
+- [MDre Pro 版隐私政策](<MDre Pro agreement.md>)
+
+---
+
+<div align="center">
+
+**MDre** · Crafted by **Jensen Yao**
+
+[产品官网](https://jensen-yao.github.io/MDre/) · [版本下载](https://github.com/Jensen-Yao/MDre/releases) · [问题反馈](https://github.com/Jensen-Yao/MDre/issues)
+
+</div>
