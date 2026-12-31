@@ -2,23 +2,23 @@
 
 <img src="assets/mdre-icon.png" alt="MDre Logo" width="88" height="88" />
 
-# MDre 2.3
+# MDre 2.3.1
 
 **轻量、直接、本地优先的跨平台 Markdown 写作、阅读与知识库工具**
 
-桌面端基于 **Rust + Tauri v2** 全面重写：安装包仅 **4.94 MB**（较旧版缩小 **94.6%**），启动后主进程工作集 **29.2 MB**，私有内存仅 **6.4 MB**。
+桌面端基于 **Rust + Tauri v2** 全面重写：安装包仅 **4.94 MB**（较旧版缩小 **94.6%**），启动 10 秒后主进程工作集 **31.3 MB**，私有内存仅 **6.4 MB**。
 
-[![Release](https://img.shields.io/badge/Release-v2.3.0-1F6F5F?style=flat-square)](https://github.com/Jensen-Yao/MDre/releases/tag/v2.3.0)
-[![Windows Rust](https://img.shields.io/badge/Windows-Rust%20%2F%20Tauri%204.94%20MB-1F6F5F?style=flat-square)](https://github.com/Jensen-Yao/MDre/releases/tag/v2.3.0)
-[![Android](https://img.shields.io/badge/Android-6.55%20MB-2E7D6F?style=flat-square)](https://github.com/Jensen-Yao/MDre/releases/tag/v2.3.0)
-[![HarmonyOS](https://img.shields.io/badge/HarmonyOS%20API%2026-5.03%20MB-2E7D6F?style=flat-square)](https://github.com/Jensen-Yao/MDre/releases/tag/v2.3.0)
+[![Release](https://img.shields.io/badge/Release-v2.3.1-1F6F5F?style=flat-square)](https://github.com/Jensen-Yao/MDre/releases/tag/v2.3.1)
+[![Windows Rust](https://img.shields.io/badge/Windows-Rust%20%2F%20Tauri%204.94%20MB-1F6F5F?style=flat-square)](https://github.com/Jensen-Yao/MDre/releases/tag/v2.3.1)
+[![Android](https://img.shields.io/badge/Android-6.55%20MB-2E7D6F?style=flat-square)](https://github.com/Jensen-Yao/MDre/releases/tag/v2.3.1)
+[![HarmonyOS](https://img.shields.io/badge/HarmonyOS%20API%2026-5.03%20MB-2E7D6F?style=flat-square)](https://github.com/Jensen-Yao/MDre/releases/tag/v2.3.1)
 [![Local-First](https://img.shields.io/badge/Privacy-100%25%20Local--First-334155?style=flat-square)](#隐私与本地优先)
 
-[产品官网 (jensen-yao.github.io/MDre)](https://jensen-yao.github.io/MDre/) · [立即下载 v2.3.0](https://github.com/Jensen-Yao/MDre/releases/tag/v2.3.0) · [English README](readme.en.md)
+[产品官网 (jensen-yao.github.io/MDre)](https://jensen-yao.github.io/MDre/) · [立即下载 v2.3.1](https://github.com/Jensen-Yao/MDre/releases/tag/v2.3.1) · [English README](readme.en.md)
 
 <br />
 
-<img src="assets/screenshot-reading.png" alt="MDre 2.3.0 阅读界面：YAML 卡片、Callout、公式与 Mermaid 图表" width="100%" />
+<img src="assets/screenshot-reading.png" alt="MDre 2.3.1 阅读界面：YAML 卡片、Callout、公式与 Mermaid 图表" width="100%" />
 
 </div>
 
@@ -32,35 +32,43 @@ MDre 面向 **Windows、Android、HarmonyOS 与 iOS**，参考市面上常见 Ma
 
 ---
 
-## 2.3.0 更新内容（2026-12-29）
+## 2.3.1 性能与流畅度优化（2026-12-31）
 
-一次关于「同时看几份文档」的版本，四端同步：
+针对长文档（30 KB / 150 KB+）的标签切换、三态搜索、实时编辑、滚动与拖拽进行了系统 profiling 与专项修复，四端同步发布：
 
-- **多标签页**：每打开一个文档就多一个标签——打开文件、最近文件、拖入、工作区，都开新标签，当前文档永远留着，不再弹「放弃修改？」。标签栏始终显示在工具栏下方；每个标签记住自己的阅读位置、视图模式、搜索词和未保存的修改；同一个文件已经在别的标签里时直接切过去。
-- **关闭与切换**：点标签上的 ×、`Ctrl+W`、鼠标中键关闭；标签上右键有「关闭 / 关闭其他 / 关闭右侧 / 关闭全部」；标签栏右端的按钮一键关闭全部；会丢失修改时只问一次，并说明有几个。`Ctrl+Tab` / `Ctrl+Shift+Tab` 前后切换，`Ctrl+1`–`Ctrl+8` 到第几个，`Ctrl+9` 到最后一个（阅读模式下）。
-- **一次打开多个文件**：「打开文件」对话框可以多选；一次拖入多个文件到窗口，每个各开一个标签。（桌面端）
-- **侧栏显示当前文件所在的文件夹**：设置 → 通用里的新开关（默认关）。打开后，没有手动打开文件夹时，左侧显示当前文档所在的目录树，并随当前标签切换；这棵树只读。手动「打开文件夹」仍然优先。
-- **桌面端不再需要激活码**：Windows 版的模型与知识库功能不再显示「离线授权」，也不需要设备码。Android Pro 的离线授权不变。
-- **修复**：源码编辑器不再把 `Ctrl+Tab` 当成缩进；专注模式（`F8`）把标签栏也收起；切换标签后状态栏显示当前文档的名字。
+- **编辑态与阅读态搜索就地化**：移除搜索词为空时的无效事务及打字时的抢镜头滚动；大文档输入自动轻防抖（90 ms，回车 / F3 / 按钮立刻同步）；仅对可见挂载的代码块（`.cm-editor`）构建 CSS 高亮；超宽单字符命中时仅渲染活动命中周围窗口（计数仍精确）。**150 KB 文档编辑态搜索长任务 `6,742 ms → 56 ms`（-99.2%），阅读态搜索 `847 ms → 61 ms`（-92.8%）。**
+- **实时编辑（Live Preview）更跟手**：懒初始化规范化引用、挂载期跳过无意义全文序列化（未修改文档直接比对 `doc.eq`）、光标未跨块时复用块装饰、局部化工具栏与公式观察器、缓存 Crepe 表格静态 SVG 图标的重复净化结果（未见字符串与所有 HTML / 带配置调用仍完整走 `DOMPurify.sanitize`）。**150 KB 实时编辑打字长任务 `1,314 ms → 218 ms`（-83.4%），源码→实时编辑 `5,631 ms → 1,886 ms`（-66.5%）。**
+- **拖拽、滚动与渲染管线**：阅读进度条改由 ref 直写宽度、Scroll Spy 缓存标题元素并用二分查找；拖拽侧栏 / Copilot 抽屉改用 `rAF` 直写 CSS 变量，消除每像素重渲染整应用（**拖拽抽屉 `3,342 ms+ → ~849 ms`**）；`@media screen` 对离屏块启用 `content-visibility: auto` 并隐藏非悬停表格手柄（打印/导出全量可见）；`renderMarkdown` 复用单例 `MarkdownIt` 并增加精确渲染缓存池；Android / 鸿蒙 / Tauri 目录树与文件读取移出主线程。
 
-<img src="assets/screenshot-tabs.png" alt="MDre 2.3.0 三个标签页：每个文档一个标签，侧栏显示当前文件所在的文件夹" width="100%" />
+<details>
+<summary><b>查看 2.3.0 主要新功能（多标签页、侧栏跟随文件夹、桌面端免密钥）</b></summary>
+
+- **多标签页**：每打开一个文档就多一个标签——打开文件、最近文件、拖入、工作区，都开新标签，当前文档永远留着，不再弹「放弃修改？」。标签栏始终显示在工具栏下方；每个标签记住自己的阅读位置、视图模式、搜索词和未保存的修改。
+- **关闭与切换**：点标签上的 ×、`Ctrl+W`、鼠标中键关闭；右键有「关闭 / 关闭其他 / 关闭右侧 / 关闭全部」；标签栏右端一键关闭全部；会丢失修改时只问一次。`Ctrl+Tab` / `Ctrl+Shift+Tab` 前后切换，`Ctrl+1`–`Ctrl+9` 直达（阅读模式）。
+- **一次打开多个文件**：「打开文件」对话框可多选；一次拖入多个文件到窗口，各开一个标签（桌面端）。
+- **侧栏显示当前文件所在的文件夹**：设置 → 通用中的开关（默认关），只读目录树并随当前标签切换。
+- **桌面端不再需要激活码**：Windows 版模型与知识库免设备码、免离线授权；Android Pro 离线授权不变。
+
+</details>
+
+<img src="assets/screenshot-tabs.png" alt="MDre 2.3.1 三个标签页：每个文档一个标签，侧栏显示当前文件所在的文件夹" width="100%" />
 
 ---
 
-## 核心亮点（自 2.1 起，下表为 2.3.0 实测）
+## 核心亮点（下表为 2.3.1 实测）
 
 ### 1. Rust + Tauri v2 极致轻量桌面端
 
-我们将 Windows 桌面端从旧架构全面重写为 **Rust + Tauri v2** 原生内核，并完成了全栈首屏包体精简、流式工作区检索与本地内存治理（下表为 2.3.0 实测）：
+我们将 Windows 桌面端从旧架构全面重写为 **Rust + Tauri v2** 原生内核，并完成了全栈首屏包体精简、流式工作区检索与本地内存治理（下表为 2.3.1 实测）：
 
-| 对比指标 | 2.0.4 旧版 | **2.3.0 Rust / Tauri v2** | 优化幅度 |
+| 对比指标 | 2.0.4 旧版 | **2.3.1 Rust / Tauri v2** | 优化幅度 |
 | --- | ---: | ---: | ---: |
 | Windows 安装包（Setup） | 91.79 MB | **4.94 MB** | **-94.6%** |
-| Windows 便携单文件（Portable） | — | **7.63 MB** | 免安装即开即用 |
-| Windows 启动内存（工作集 / 私有，启动 10 秒后的主进程） | ~165 MB | **29.2 MB / 6.4 MB** | **-81% 以上** |
-| 首屏核心 JS 体积 | 1,972 kB | **1,345 kB** | **-31.8%** |
-| HarmonyOS API 26 签名包 | 5.97 MB | **5.04 MB** | **-15.5%** |
-| Android Standard / Pro APK | 6.44 MB | **6.55 MB / 6.55 MB** | 基本持平（多了协议层与界面） |
+| Windows 便携单文件（Portable） | — | **7.64 MB** | 免安装即开即用 |
+| Windows 启动内存（工作集 / 私有，启动 10 秒后的主进程） | ~165 MB | **31.3 MB / 6.4 MB** | **-81% 以上** |
+| 首屏核心 JS 体积 | 1,972 kB | **1,351 kB** | **-31.5%** |
+| HarmonyOS API 26 签名包 | 5.97 MB | **5.05 MB** | **-15.4%** |
+| Android Standard / Pro APK | 6.44 MB | **6.55 MB / 6.56 MB** | 基本持平（多了协议层与性能优化） |
 
 ### 2. 三态无缝编辑与统一搜索（绝不跳回顶部）
 
@@ -68,7 +76,7 @@ MDre 面向 **Windows、Android、HarmonyOS 与 iOS**，参考市面上常见 Ma
 - **源码分栏实时预览（`Ctrl+Shift+V`）**：桌面宽屏支持源码编辑与实时渲染双栏、按比例联动滚动，并可一键「左右互换」；支持智能成对括号包裹、粘贴网址自动转 Markdown 链接与列表回车自动续行。
 - **三态统一检索引擎**：阅读态、实时编辑态、源码态共享同一套正则与高亮引擎（区分大小写 / 全词匹配 / 正则表达式 / 跨粗体斜体短语 / 代码块精准高亮），**搜索过程中自由切换三种模式或 `Ctrl+S` 保存，始终停留在当前命中项**；替换在三种视图下一致，支持捕获组。
 
-<img src="assets/screenshot-split.png" alt="MDre 2.3.0 源码分栏实时预览" width="100%" />
+<img src="assets/screenshot-split.png" alt="MDre 2.3.1 源码分栏实时预览" width="100%" />
 
 ### 3. 对齐专业写作工具的日常细节
 
@@ -84,7 +92,7 @@ MDre 面向 **Windows、Android、HarmonyOS 与 iOS**，参考市面上常见 Ma
 - **带溯源引用的 RAG 问答与知识地图（MOC）**：AI 回答自动附带 `[1]`、`[2]` 章节来源芯片，点击直达对应原文档行位；支持一键生成知识地图 MOC 笔记、问答归档为 Markdown 与完整 JSON 备份导入导出。
 - **18 家内置大模型厂商 + 多配置方案**：覆盖 DeepSeek、通义千问、Kimi、智谱 GLM、豆包 / 火山方舟、MiniMax、硅基流动、腾讯混元、百度千帆、OpenAI、Anthropic Claude（原生 Messages 协议）、Google Gemini、xAI Grok、Groq、OpenRouter、Ollama 本地模型、LM Studio 与自定义 OpenAI / Anthropic 兼容接口；支持 API 连通性一键测试、深度思考链折叠展示与逐模型的推理等级。
 
-<img src="assets/screenshot-kb-rag.png" alt="MDre 2.3.0 本地知识库与带引用 RAG 问答" width="100%" />
+<img src="assets/screenshot-kb-rag.png" alt="MDre 2.3.1 本地知识库与带引用 RAG 问答" width="100%" />
 
 ---
 
@@ -96,18 +104,18 @@ MDre 面向 **Windows、Android、HarmonyOS 与 iOS**，参考市面上常见 Ma
 
 ---
 
-## 下载安装（v2.3.0）
+## 下载安装（v2.3.1）
 
-前往 [GitHub Releases v2.3.0](https://github.com/Jensen-Yao/MDre/releases/tag/v2.3.0) 获取各平台正式安装包：
+前往 [GitHub Releases v2.3.1](https://github.com/Jensen-Yao/MDre/releases/tag/v2.3.1) 获取各平台正式安装包：
 
 | 平台 | 文件 | 体积 | 说明 |
 | --- | --- | ---: | --- |
-| **Windows 安装版** | `MDre-Windows-2.3.0-Setup.exe` | **4.94 MB** | Rust + Tauri v2 原生安装器，含全套文件关联、本地知识库与 AI |
-| **Windows 便携版** | `MDre-Windows-2.3.0-Portable.exe` | **7.63 MB** | 免安装单文件可执行程序，随身携带即点即用 |
-| **Android 标准版** | `MDre-Android-2.3.0-standard.apk` | **6.55 MB** | 专注纯净本地阅读、编辑与导出，零隐私弹窗、不采集设备码 |
-| **Android Pro 版** | `MDre-Android-2.3.0-pro.apk` | **6.55 MB** | 包含 18 厂商 AI、本地知识库与离线授权绑定 |
-| **HarmonyOS 正式版** | `MDre-HarmonyOS-2.3.0.zip` | **5.03 MB** | 内含 API 26 签名 `.app` 包，支持手机 / 平板 / 2in1 设备与多文件选择 |
-| **iOS (Expo)** | 源码同步至 `2.3.0` | — | 支持通过 EAS Build 构建 TestFlight 版本 |
+| **Windows 安装版** | `MDre-Windows-2.3.1-Setup.exe` | **4.94 MB** | Rust + Tauri v2 原生安装器，含全套文件关联、本地知识库与 AI |
+| **Windows 便携版** | `MDre-Windows-2.3.1-Portable.exe` | **7.64 MB** | 免安装单文件可执行程序，随身携带即点即用 |
+| **Android 标准版** | `MDre-Android-2.3.1-standard.apk` | **6.55 MB** | 专注纯净本地阅读、编辑与导出，零隐私弹窗、不采集设备码 |
+| **Android Pro 版** | `MDre-Android-2.3.1-pro.apk` | **6.56 MB** | 包含 18 厂商 AI、本地知识库与离线授权绑定 |
+| **HarmonyOS 正式版** | `MDre-HarmonyOS-2.3.1.zip` | **5.03 MB** | 内含 API 26 签名 `.app` 包（5.05 MB），支持手机 / 平板 / 2in1 设备与多文件选择 |
+| **iOS (Expo)** | 源码同步至 `2.3.1` | — | 内嵌资源同步至 `2.3.1 / buildNumber 214`，支持通过 EAS Build 构建 TestFlight 版本 |
 
 > **支持格式**：`.md`、`.markdown`、`.mdown`、`.mkd`、`.txt`、`.html`、`.htm`、`.json`、`.xml`（JSON/XML 自动进入可折叠、可排序的结构化树形视图）。
 
